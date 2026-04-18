@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>IA Scale MAP · Brand Assets</title>
+<link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --fg: #fff;
+    --dim: #888;
+    --mute: #444;
+    --line: #1a1a1a;
+    --accent: #e63946;
+    --sans: 'Inter Tight', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --serif: 'Instrument Serif', Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); }
+
+  .top-stripe { height: 6px; background: var(--accent); }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+  header.page-head {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11px; color: var(--dim);
+    letter-spacing: 0.3em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .eyebrow::before {
+    content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
+  }
+  h1 {
+    font-family: var(--sans); font-size: 80px; font-weight: 500;
+    letter-spacing: -0.035em; line-height: 0.95; margin: 0 0 24px;
+  }
+  h1 .em { font-family: var(--serif); font-style: italic; color: var(--accent); font-weight: 400; }
+  .lede {
+    font-size: 20px; color: var(--dim); max-width: 680px; line-height: 1.55; font-weight: 300;
+  }
+
+  section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+  section h2 {
+    font-family: var(--sans); font-size: 40px; font-weight: 500;
+    letter-spacing: -0.03em; margin: 0 0 12px;
+  }
+  section .subtitle {
+    font-size: 15px; color: var(--dim); margin-bottom: 48px; max-width: 680px; line-height: 1.5;
+  }
+
+  /* grid of download cards */
+  .asset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .asset {
+    background: #111;
+    border: 1px solid var(--line);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .asset-preview {
+    aspect-ratio: 16 / 10;
+    background: #fff;
+    display: grid; place-items: center;
+    padding: 32px;
+  }
+  .asset-preview.dark { background: #0a0a0a; border-bottom: 1px solid var(--line); }
+  .asset-preview img { max-width: 100%; max-height: 100%; display: block; }
+  .asset-meta {
+    padding: 18px 22px;
+    display: flex; flex-direction: column; gap: 4px;
+    border-top: 1px solid var(--line);
+  }
+  .asset-name {
+    font-family: var(--sans); font-size: 15px; font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .asset-file {
+    font-family: var(--mono); font-size: 11px; color: var(--dim);
+    letter-spacing: 0.05em;
+  }
+  .asset-actions {
+    display: flex; gap: 8px; padding: 0 22px 18px;
+  }
+  .asset-actions a {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    text-decoration: none; color: var(--fg);
+    border: 1px solid var(--mute);
+    background: transparent;
+    transition: all 0.15s;
+  }
+  .asset-actions a:hover { background: var(--fg); color: #000; }
+  .asset-actions a.primary {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  .asset-actions a.primary:hover { background: #ff4d5b; border-color: #ff4d5b; color: #fff; }
+
+  /* colors */
+  .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .swatch {
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .swatch-color { height: 140px; }
+  .swatch-meta {
+    padding: 16px 20px;
+    background: #111;
+    border-top: 1px solid var(--line);
+  }
+  .swatch-name {
+    font-family: var(--sans); font-size: 14px; font-weight: 500;
+    margin-bottom: 8px; letter-spacing: -0.02em;
+  }
+  .swatch-hex { font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: 0.05em; }
+
+  /* type */
+  .type-row {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 40px;
+    align-items: baseline;
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-label {
+    font-family: var(--mono); font-size: 11px; color: var(--dim);
+    letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .type-label b { display: block; color: var(--fg); margin-bottom: 4px; font-weight: 500; font-family: var(--sans); font-size: 14px; letter-spacing: -0.01em; text-transform: none; }
+  .type-sample { font-size: 42px; letter-spacing: -0.02em; line-height: 1.2; }
+  .type-sample.serif { font-family: var(--serif); font-style: italic; color: var(--accent); font-weight: 400; }
+  .type-sample.sans { font-family: var(--sans); font-weight: 500; }
+  .type-sample.mono { font-family: var(--mono); font-size: 20px; }
+
+  /* links grid */
+  .link-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .link-card {
+    display: flex; flex-direction: column;
+    padding: 28px;
+    background: #111;
+    border: 1px solid var(--line);
+    text-decoration: none; color: var(--fg);
+    transition: all 0.15s;
+  }
+  .link-card:hover { border-color: var(--accent); background: #141414; }
+  .link-card .meta {
+    font-family: var(--mono); font-size: 10px; color: var(--dim);
+    letter-spacing: 0.25em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .link-card .title {
+    font-family: var(--sans); font-size: 22px; font-weight: 500;
+    letter-spacing: -0.02em; margin-bottom: 8px;
+  }
+  .link-card .desc { font-size: 13px; color: var(--dim); line-height: 1.5; }
+
+  footer {
+    padding: 40px 0;
+    font-family: var(--mono); font-size: 11px;
+    color: var(--mute); letter-spacing: 0.2em; text-transform: uppercase;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  @media (max-width: 860px) {
+    h1 { font-size: 54px; }
+    .asset-grid, .color-grid { grid-template-columns: 1fr 1fr; }
+    .link-grid { grid-template-columns: 1fr; }
+    .type-row { grid-template-columns: 1fr; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-stripe"></div>
+
+<header class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">Brand · IA Scale MAP · Um produto RedRex</div>
+    <h1>Brand assets <span class="em">& guidelines</span></h1>
+    <p class="lede">
+      Todos os arquivos exportáveis da marca IA Scale MAP — logo, ícone, favicon,
+      cores e tipografia — com aplicações ao vivo no site, na apresentação e na animação.
+    </p>
+  </div>
+</header>
+
+<!-- LOGO FILES -->
+<section>
+  <div class="wrap">
+    <h2>Logo · arquivos</h2>
+    <div class="subtitle">SVG escaláveis em versão positiva (fundo claro), negativa (fundo escuro) e lockup completo.</div>
+
+    <div class="asset-grid">
+      <div class="asset">
+        <div class="asset-preview"><img src="brand/mark.svg" alt="Mark · positivo" style="width: 140px;"></div>
+        <div class="asset-meta">
+          <div class="asset-name">Símbolo · positivo</div>
+          <div class="asset-file">brand/mark.svg · 100 × 100</div>
+        </div>
+        <div class="asset-actions">
+          <a href="brand/mark.svg" target="_blank">Abrir</a>
+          <a class="primary" href="brand/mark.svg" download>Baixar</a>
+        </div>
+      </div>
+
+      <div class="asset">
+        <div class="asset-preview dark"><img src="brand/mark-dark.svg" alt="Mark · negativo" style="width: 140px;"></div>
+        <div class="asset-meta">
+          <div class="asset-name">Símbolo · negativo</div>
+          <div class="asset-file">brand/mark-dark.svg · 100 × 100</div>
+        </div>
+        <div class="asset-actions">
+          <a href="brand/mark-dark.svg" target="_blank">Abrir</a>
+          <a class="primary" href="brand/mark-dark.svg" download>Baixar</a>
+        </div>
+      </div>
+
+      <div class="asset">
+        <div class="asset-preview"><img src="brand/lockup.svg" alt="Lockup horizontal" style="width: 100%;"></div>
+        <div class="asset-meta">
+          <div class="asset-name">Lockup horizontal</div>
+          <div class="asset-file">brand/lockup.svg · 600 × 120</div>
+        </div>
+        <div class="asset-actions">
+          <a href="brand/lockup.svg" target="_blank">Abrir</a>
+          <a class="primary" href="brand/lockup.svg" download>Baixar</a>
+        </div>
+      </div>
+
+      <div class="asset">
+        <div class="asset-preview"><img src="brand/favicon.svg" alt="Favicon" style="width: 64px;"></div>
+        <div class="asset-meta">
+          <div class="asset-name">Favicon · simplificado</div>
+          <div class="asset-file">brand/favicon.svg · 100 × 100</div>
+        </div>
+        <div class="asset-actions">
+          <a href="brand/favicon.svg" target="_blank">Abrir</a>
+          <a class="primary" href="brand/favicon.svg" download>Baixar</a>
+        </div>
+      </div>
+
+      <div class="asset">
+        <div class="asset-preview dark"><img src="brand/favicon-dark.svg" alt="Favicon dark" style="width: 64px;"></div>
+        <div class="asset-meta">
+          <div class="asset-name">Favicon · negativo</div>
+          <div class="asset-file">brand/favicon-dark.svg · 100 × 100</div>
+        </div>
+        <div class="asset-actions">
+          <a href="brand/favicon-dark.svg" target="_blank">Abrir</a>
+          <a class="primary" href="brand/favicon-dark.svg" download>Baixar</a>
+        </div>
+      </div>
+
+      <div class="asset">
+        <div class="asset-preview" style="background: repeating-linear-gradient(45deg, #f5f2eb 0 8px, #eae5dc 8px 16px);">
+          <div style="font-family: var(--mono); font-size: 11px; color: #666; text-align: center; letter-spacing: 0.15em; text-transform: uppercase;">
+            PNG / PDF sob demanda<br>
+            <span style="color: #999; text-transform: none; letter-spacing: normal;">gerar a partir do SVG</span>
+          </div>
+        </div>
+        <div class="asset-meta">
+          <div class="asset-name">Raster exports</div>
+          <div class="asset-file">PNG 512 / 1024 · PDF vetor</div>
+        </div>
+        <div class="asset-actions">
+          <a href="#">Em breve</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLORS -->
+<section>
+  <div class="wrap">
+    <h2>Paleta</h2>
+    <div class="subtitle">Três cores. Preto e vermelho carregam a marca; cinzas dão ritmo e hierarquia.</div>
+    <div class="color-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background: #0a0a0a;"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Preto · primário</div>
+          <div class="swatch-hex">HEX #0A0A0A · RGB 10 10 10</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #e63946;"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Vermelho · acento</div>
+          <div class="swatch-hex">HEX #E63946 · RGB 230 57 70</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #b5b5b5;"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Cinza · origem</div>
+          <div class="swatch-hex">HEX #B5B5B5 · RGB 181 181 181</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #ffffff; border: 1px solid #222;"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Branco</div>
+          <div class="swatch-hex">HEX #FFFFFF · RGB 255 255 255</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPE -->
+<section>
+  <div class="wrap">
+    <h2>Tipografia</h2>
+    <div class="subtitle">Três famílias com papéis claros: Inter Tight para títulos, Instrument Serif para ênfase, IBM Plex Mono para rótulos.</div>
+
+    <div class="type-row">
+      <div class="type-label">
+        <b>Inter Tight</b>
+        Display · 500 / 700
+      </div>
+      <div class="type-sample sans">Pare de testar IA. Comece a ter resultados.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">
+        <b>Instrument Serif</b>
+        Italic · ênfase
+      </div>
+      <div class="type-sample serif">um MVP rodando.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">
+        <b>IBM Plex Mono</b>
+        Rótulos · 500
+      </div>
+      <div class="type-sample mono" style="letter-spacing: 0.2em; text-transform: uppercase; color: #888;">IA SCALE MAP · um produto RedRex</div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLIED -->
+<section>
+  <div class="wrap">
+    <h2>Aplicações ao vivo</h2>
+    <div class="subtitle">A marca em funcionamento nos três artefatos principais.</div>
+
+    <div class="link-grid">
+      <a class="link-card" href="index.html">
+        <div class="meta">01 · Site institucional</div>
+        <div class="title">IA Scale MAP — 1 semana. Um roadmap de IA.</div>
+        <div class="desc">Landing do produto. Ícone aplicado no header, favicon e animação hero em loop.</div>
+      </a>
+      <a class="link-card" href="metodologia.html">
+        <div class="meta">02 · Apresentação</div>
+        <div class="title">Metodologia · documento de 6 páginas</div>
+        <div class="desc">Capa, headers e rodapés com o novo lockup. Versão print disponível.</div>
+      </a>
+      <a class="link-card" href="hero-loop.html">
+        <div class="meta">03 · Animação hero</div>
+        <div class="title">Loop 10s · 16:9</div>
+        <div class="desc">Abertura com lockup grande, depois as 4 cenas da metodologia.</div>
+      </a>
+      <a class="link-card" href="logo-final.html">
+        <div class="meta">04 · Guidelines completo</div>
+        <div class="title">Anatomia · variações · aplicações · do/don't</div>
+        <div class="desc">Design canvas com todas as variações, escalas e regras de uso da marca.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+    <span>IA SCALE MAP · UM PRODUTO REDREX · 2026</span>
+    <span>BRAND ASSETS V.1</span>
+  </div>
+</footer>
+
+</body>
+</html>

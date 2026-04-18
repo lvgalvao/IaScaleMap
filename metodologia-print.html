@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IA Scale MAP · Metodologia · RedRex</title>
+<link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --bg-elev: #0a0a0a;
+    --line: #1a1a1a;
+    --line-strong: #262626;
+    --text: #ffffff;
+    --text-dim: #a0a0a0;
+    --text-mute: #606060;
+    --accent: #e63946;
+    --accent-soft: #e6394622;
+    --accent-strong: #ff4d5b;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Inter Tight', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #1a1a1a;
+    font-family: var(--sans);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .mono { font-family: var(--mono); }
+  .serif-em { font-family: var(--serif); font-style: italic; color: var(--accent); font-weight: 400; }
+
+  /* LOGO */
+  .logo-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fff; color: #000;
+    padding: 5px 11px; border-radius: 5px;
+    font-family: var(--sans); font-weight: 800; font-size: 13px; letter-spacing: -0.02em;
+  }
+  .logo-chip .dot {
+    width: 5px; height: 5px; border-radius: 2px; background: var(--accent);
+  }
+
+  /* Cover lockup */
+  .cover-lockup {
+    display: inline-flex; align-items: center; gap: 14px;
+    color: var(--text);
+  }
+  .cover-lockup-text {
+    display: flex; flex-direction: column; gap: 2px; line-height: 1;
+  }
+  .cover-lockup-name {
+    font-family: var(--sans); font-weight: 700; font-size: 18px;
+    letter-spacing: -0.035em; text-transform: uppercase;
+  }
+  .cover-lockup-name .acc {
+    color: var(--accent); font-weight: 500;
+  }
+  .cover-lockup-endorse {
+    font-family: var(--mono); font-size: 9px; color: var(--text-mute);
+    letter-spacing: 0.18em; text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* PAGE */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 20px auto;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    color: var(--text);
+    page-break-after: always;
+    break-after: page;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .topbar { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--accent); }
+  .page-pad { padding: 18mm 18mm 16mm; height: 100%; display: flex; flex-direction: column; }
+
+  .page-header {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.14em;
+    padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  }
+  .page-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 9px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.14em;
+    padding-top: 10px; border-top: 1px solid var(--line);
+    margin-top: auto;
+  }
+
+  /* ========= PAGE 1 — COVER ========= */
+  .cover { padding: 0; }
+  .cover .pad {
+    padding: 20mm 18mm;
+    height: 100%;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative;
+  }
+  .cover .orb {
+    position: absolute;
+    right: -60mm;
+    top: 40mm;
+    width: 200mm;
+    height: 200mm;
+    background:
+      radial-gradient(circle at 50% 50%,
+        rgba(230,57,70,0.55) 0%,
+        rgba(230,57,70,0.22) 25%,
+        rgba(230,57,70,0.06) 50%,
+        transparent 75%);
+    filter: blur(6px);
+    pointer-events: none;
+  }
+  .cover .orb::after {
+    content: '';
+    position: absolute;
+    inset: 30%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,80,96,0.8), transparent 70%);
+    filter: blur(8px);
+  }
+  .cover .top-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    position: relative; z-index: 2;
+  }
+  .cover .small-meta {
+    text-align: right;
+    font-family: var(--mono); font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.14em;
+    line-height: 1.8;
+  }
+  .cover .small-meta .acc { color: var(--accent); }
+  .cover .center {
+    position: relative; z-index: 2;
+    margin-top: auto;
+  }
+  .cover .eyebrow { margin-bottom: 22px; font-size: 11px; }
+  .cover h1 {
+    font-family: var(--sans);
+    font-size: 72px;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    margin: 0;
+    max-width: 160mm;
+  }
+  .cover h1 .em { font-family: var(--serif); color: var(--accent); font-style: italic; font-weight: 400; }
+  .cover .lede {
+    font-size: 17px; color: var(--text-dim); line-height: 1.45; max-width: 130mm; margin-top: 28px;
+  }
+  .cover .bottom {
+    position: relative; z-index: 2;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding-top: 24px; border-top: 1px solid var(--line-strong); margin-top: 28px;
+  }
+  .cover .bottom .col {
+    font-family: var(--mono); font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.14em; line-height: 1.6;
+  }
+  .cover .bottom .col .v { color: var(--text); font-size: 12px; letter-spacing: 0.06em; margin-top: 2px; }
+
+  /* ========= H1 / H2 for content pages ========= */
+  h2.section-title {
+    font-size: 44px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 500;
+    margin: 20px 0 12px; max-width: 150mm;
+  }
+  h2.section-title .em { font-family: var(--serif); color: var(--accent); font-style: italic; font-weight: 400; }
+  .section-lede { color: var(--text-dim); font-size: 14px; line-height: 1.55; max-width: 140mm; }
+
+  /* ========= PAGE 2 — PROBLEM ========= */
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    border: 1px solid var(--line-strong);
+    margin-top: 26px;
+  }
+  .problem-grid > div {
+    padding: 20px 18px;
+    border-right: 1px solid var(--line-strong);
+  }
+  .problem-grid > div:last-child { border-right: none; }
+  .problem-grid .num {
+    font-family: var(--mono); font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.14em;
+  }
+  .problem-grid .h { font-size: 16px; font-weight: 600; margin-top: 10px; letter-spacing: -0.01em; line-height: 1.2; }
+  .problem-grid .d { color: var(--text-dim); font-size: 12px; margin-top: 8px; line-height: 1.5; }
+
+  .problem-stat {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 1px solid var(--line-strong);
+    margin-top: 16px;
+    background: var(--bg-elev);
+  }
+  .problem-stat > div { padding: 22px; }
+  .problem-stat > div:first-child { border-right: 1px solid var(--line-strong); }
+  .problem-stat .k { font-family: var(--mono); font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.14em; }
+  .problem-stat .v { font-size: 36px; font-weight: 500; letter-spacing: -0.03em; margin-top: 10px; line-height: 1; }
+  .problem-stat .v .a { color: var(--accent); }
+  .problem-stat .d { color: var(--text-dim); font-size: 12px; margin-top: 8px; line-height: 1.45; }
+
+  .quote-block {
+    margin-top: 22px; padding: 22px; background: var(--bg-elev); border-left: 3px solid var(--accent);
+    font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em;
+  }
+
+  /* ========= PAGE 3 — METHOD ========= */
+  .method-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-top: 22px;
+  }
+  .axis-card {
+    border: 1px solid var(--line-strong);
+    padding: 20px; background: var(--bg-elev);
+  }
+  .axis-card .k { font-family: var(--mono); font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.14em; }
+  .axis-card .h { font-size: 20px; font-weight: 500; margin-top: 8px; letter-spacing: -0.02em; }
+  .axis-card .d { color: var(--text-dim); font-size: 13px; margin-top: 10px; line-height: 1.5; }
+
+  .matrix-pdf {
+    margin-top: 22px;
+    display: grid; grid-template-columns: 28px 1fr 22px;
+    grid-template-rows: 1fr 22px;
+    height: 95mm;
+    gap: 0;
+  }
+  .matrix-pdf .ylabel {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: var(--mono); font-size: 9px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.14em;
+    display: grid; place-items: center;
+  }
+  .matrix-pdf .xlabel {
+    grid-column: 2; grid-row: 2;
+    font-family: var(--mono); font-size: 9px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.14em;
+    display: grid; place-items: center;
+    padding-top: 8px;
+  }
+  .matrix-pdf .quads {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 1px; background: var(--line-strong);
+    border: 1px solid var(--line-strong);
+  }
+  .mq {
+    background: var(--bg-elev); padding: 12px 14px;
+    display: flex; flex-direction: column;
+  }
+  .mq .k { font-family: var(--mono); font-size: 9px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.12em; }
+  .mq .t { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; margin-top: 4px; line-height: 1.1; }
+  .mq.exec { background: color-mix(in oklch, var(--accent), transparent 90%); }
+  .mq.exec .k { color: var(--accent); }
+  .mq.exec .t { color: var(--accent-strong); }
+  .mq .dots { margin-top: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+  .mq .dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--text-mute); }
+  .mq.exec .dots span { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+
+  .axis-arrow-x { position: relative; color: var(--text-mute); }
+  .axis-arrow-x::before {
+    content: '→'; position: absolute; right: 4px; top: -12px; color: var(--accent);
+  }
+
+  /* ========= DAY PAGES ========= */
+  .day-hero {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    padding: 20px 0 24px; border-bottom: 1px solid var(--line-strong);
+    position: relative;
+  }
+  .day-hero .daynum {
+    font-family: var(--sans); font-size: 160px; line-height: 0.8; font-weight: 500; letter-spacing: -0.05em;
+    color: var(--accent);
+  }
+  .day-hero .meta {
+    text-align: right;
+    font-family: var(--mono); font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.14em;
+    line-height: 1.7;
+  }
+  .day-hero .meta .v { color: var(--text); font-size: 14px; letter-spacing: -0.01em; }
+  .day-title {
+    font-size: 44px; letter-spacing: -0.035em; font-weight: 500; line-height: 1.04; margin: 28px 0 0;
+  }
+  .day-title .em { font-family: var(--serif); color: var(--accent); font-style: italic; font-weight: 400; }
+  .day-desc {
+    color: var(--text-dim); font-size: 14px; line-height: 1.55; margin-top: 18px; max-width: 150mm;
+  }
+  .day-body {
+    margin-top: 24px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elev);
+  }
+  .day-body > div {
+    padding: 22px;
+    border-right: 1px solid var(--line-strong);
+  }
+  .day-body > div:last-child { border-right: none; }
+  .day-body .k { font-family: var(--mono); font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.14em; }
+  .day-body h4 { font-size: 15px; font-weight: 600; margin: 12px 0 10px; letter-spacing: -0.01em; }
+  .day-body ul { margin: 0; padding: 0; list-style: none; }
+  .day-body li {
+    padding: 8px 0; border-bottom: 1px dashed var(--line-strong);
+    font-size: 13px; color: var(--text-dim); line-height: 1.45;
+    display: grid; grid-template-columns: 20px 1fr; gap: 10px;
+  }
+  .day-body li:last-child { border-bottom: none; }
+  .day-body li::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--accent); margin-top: 8px; }
+  .deliv-strip {
+    margin-top: 16px; padding: 14px 18px;
+    background: var(--accent); color: #fff;
+    font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .deliv-strip::before { content: '→ ENTREGÁVEL DO DIA'; }
+  .deliv-strip .name { font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
+
+  /* compact 2-day page */
+  .day-compact {
+    margin-top: 20px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elev);
+  }
+  .day-compact .head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .day-compact .head .num {
+    font-family: var(--sans); font-size: 60px; line-height: 0.85; font-weight: 500; letter-spacing: -0.04em; color: var(--accent);
+  }
+  .day-compact .head .t { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; max-width: 120mm; margin-left: 20px; flex: 1; }
+  .day-compact .head .t .em { font-family: var(--serif); color: var(--accent); font-style: italic; font-weight: 400; }
+  .day-compact .head .label {
+    font-family: var(--mono); font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.14em;
+  }
+  .day-compact .body { padding: 16px 22px 20px; }
+  .day-compact .body p { color: var(--text-dim); font-size: 13px; line-height: 1.55; margin: 0 0 10px; }
+  .day-compact .body .deliv {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 6px;
+    font-family: var(--mono); font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em;
+  }
+  .day-compact .body .deliv::before { content: '→'; }
+
+  /* ========= DELIVERABLES page ========= */
+  .deliv-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--line-strong);
+    margin-top: 22px;
+  }
+  .deliv-grid > div {
+    padding: 22px;
+    border-right: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .deliv-grid > div:nth-child(2n) { border-right: none; }
+  .deliv-grid > div:nth-last-child(-n+2) { border-bottom: none; }
+  .deliv-grid .num {
+    font-family: var(--mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.14em;
+  }
+  .deliv-grid h4 { font-size: 18px; font-weight: 500; margin: 10px 0 10px; letter-spacing: -0.02em; line-height: 1.15; }
+  .deliv-grid p { color: var(--text-dim); font-size: 13px; line-height: 1.5; margin: 0; }
+
+  .final-cta {
+    margin-top: auto;
+    padding: 28px;
+    border: 1px solid var(--accent);
+    background: linear-gradient(135deg, rgba(230,57,70,0.15), transparent 80%);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .final-cta .t { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; max-width: 110mm; }
+  .final-cta .t .em { font-family: var(--serif); color: var(--accent); font-style: italic; font-weight: 400; }
+  .final-cta .b {
+    text-align: right;
+  }
+  .final-cta .b .url { font-family: var(--mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; }
+  .final-cta .b .mail { font-family: var(--mono); font-size: 10px; color: var(--text-dim); margin-top: 4px; letter-spacing: 0.06em; }
+
+  /* ========= PRINT BUTTON ========= */
+  .print-btn {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: var(--accent); color: #fff;
+    border: none; padding: 14px 22px; border-radius: 999px;
+    font-family: var(--sans); font-weight: 600; font-size: 14px; letter-spacing: -0.01em;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 10px;
+    box-shadow: 0 10px 30px rgba(230,57,70,0.35);
+    transition: background 0.15s, transform 0.15s;
+  }
+  .print-btn:hover { background: var(--accent-strong); transform: translateY(-1px); }
+  .print-btn svg { width: 16px; height: 16px; }
+
+  /* ========= PRINT ========= */
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  @media print {
+    html, body { background: #000; margin: 0; padding: 0; }
+    .print-btn { display: none !important; }
+    .page {
+      margin: 0 !important;
+      width: 210mm !important;
+      height: 297mm !important;
+      box-shadow: none !important;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 — COVER -->
+<section class="page cover">
+  <div class="topbar"></div>
+  <div class="pad">
+    <div class="orb"></div>
+
+    <div class="top-row">
+      <div class="cover-lockup">
+        <svg viewBox="0 0 100 100" aria-hidden="true" width="42" height="42">
+          <rect x="8" y="8" width="84" height="84" fill="none" stroke="currentColor" stroke-width="3"/>
+          <line x1="50" y1="8" x2="50" y2="92" stroke="currentColor" stroke-width="3"/>
+          <line x1="8"  y1="50" x2="92" y2="50" stroke="currentColor" stroke-width="3"/>
+          <polyline points="46,12 50,8 54,12" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter"/>
+          <polyline points="88,46 92,50 88,54" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter"/>
+          <circle cx="22" cy="78" r="3" fill="#5a5a5a"/>
+          <circle cx="36" cy="64" r="4" fill="#5a5a5a"/>
+          <circle cx="58" cy="38" r="6" fill="#e63946" fill-opacity="0.7"/>
+          <circle cx="74" cy="22" r="9" fill="#e63946"/>
+        </svg>
+        <div class="cover-lockup-text">
+          <div class="cover-lockup-name">IA <span class="acc">Scale</span> MAP</div>
+          <div class="cover-lockup-endorse">um produto RedRex</div>
+        </div>
+      </div>
+      <div class="small-meta">
+        DOCUMENTO · <span class="acc">METODOLOGIA</span><br>
+        v.2026.04 · RESTRITO AO LEITOR
+      </div>
+    </div>
+
+    <div class="center">
+      <span class="eyebrow">IA SCALE MAP · PROGRAMA DE 1 SEMANA</span>
+      <h1>
+        Pare de <span class="em">testar</span> IA.<br>
+        Comece a <span class="em">ter resultados.</span>
+      </h1>
+      <p class="lede">
+        A metodologia que transforma 19 ideias soltas de IA em 1 MVP rodando, 1 matriz de priorização e 1 roadmap estratégico dos próximos 12 meses do cliente — em 5 dias presenciais.
+      </p>
+    </div>
+
+    <div class="bottom">
+      <div class="col">
+        DURAÇÃO<br><span class="v">5 dias presenciais</span>
+      </div>
+      <div class="col">
+        ENTREGÁVEIS<br><span class="v">MVP · Matriz · Roadmap</span>
+      </div>
+      <div class="col" style="text-align: right;">
+        REDREX · 2026<br><span class="v">ENGENHARIA DE IA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 2 — PROBLEM -->
+<section class="page">
+  <div class="topbar"></div>
+  <div class="page-pad">
+    <div class="page-header">
+      <span>IA SCALE MAP · REDREX</span>
+      <span>01 · POR QUE IA FALHA</span>
+    </div>
+
+    <span class="eyebrow" style="margin-top: 28px;">O DIAGNÓSTICO</span>
+    <h2 class="section-title">A maioria das empresas tem <span class="em">muitas ideias</span> de IA. E zero em produção.</h2>
+    <p class="section-lede">
+      Ideias sobram. O que falta é método para decidir por onde começar, disciplina técnica para entregar rápido, e clareza estratégica para transformar experimento em vantagem estrutural.
+    </p>
+
+    <div class="problem-grid">
+      <div>
+        <div class="num">01 · DISPERSÃO</div>
+        <div class="h">Lista sem fim de ideias</div>
+        <div class="d">Dezenas de oportunidades levantadas em workshops. Nenhum critério objetivo para priorizar. Tudo parece importante.</div>
+      </div>
+      <div>
+        <div class="num">02 · POC ETERNA</div>
+        <div class="h">Piloto que nunca escala</div>
+        <div class="d">Demonstrações bonitas que não saem da prateleira. Custo de inferência alto, arquitetura frágil, sem governança.</div>
+      </div>
+      <div>
+        <div class="num">03 · TERCEIROS</div>
+        <div class="h">Discurso sem código</div>
+        <div class="d">Consultoria que entrega PDF de 80 páginas. Implementação fica para outro fornecedor. Ninguém assume o resultado.</div>
+      </div>
+    </div>
+
+    <div class="problem-stat">
+      <div>
+        <div class="k">Empresas que tentam</div>
+        <div class="v">80% <span style="font-size:14px; color: var(--text-dim);">iniciam projetos de IA</span></div>
+        <div class="d">Com workshops, consultorias e POCs fragmentadas</div>
+      </div>
+      <div>
+        <div class="k">Empresas que escalam</div>
+        <div class="v"><span class="a">&lt;20%</span> <span style="font-size:14px; color: var(--text-dim);">chegam em produção</span></div>
+        <div class="d">O restante gasta meses sem vantagem competitiva real</div>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      "A diferença entre quem escala e quem não escala não está na tecnologia — está em priorizar certo e executar rápido."
+    </div>
+
+    <div class="page-footer">
+      <span>IA SCALE MAP · 2026</span>
+      <span>02 / 06</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3 — METHOD -->
+<section class="page">
+  <div class="topbar"></div>
+  <div class="page-pad">
+    <div class="page-header">
+      <span>IA SCALE MAP · REDREX</span>
+      <span>02 · A METODOLOGIA</span>
+    </div>
+
+    <span class="eyebrow" style="margin-top: 28px;">O MÉTODO</span>
+    <h2 class="section-title">Dois eixos. Quatro quadrantes. <span class="em">Zero achismo.</span></h2>
+    <p class="section-lede">
+      Cada iniciativa de IA é avaliada em dois eixos objetivos. A posição na matriz define a estratégia — o que vira MVP, o que vira protótipo, o que precisa de discovery, e o que deve ser refinado antes.
+    </p>
+
+    <div class="method-grid">
+      <div class="axis-card">
+        <div class="k">EIXO Y</div>
+        <div class="h">Confiança técnica</div>
+        <div class="d">Quanta clareza temos de que vai funcionar como esperado. Risco baixo significa: tecnologia madura, referências, previsibilidade de custo.</div>
+      </div>
+      <div class="axis-card">
+        <div class="k">EIXO X</div>
+        <div class="h">Velocidade de implementação</div>
+        <div class="d">O quanto a iniciativa pode ser desenvolvida e testada rapidamente. Mede complexidade técnica, acesso a dados, integrações.</div>
+      </div>
+    </div>
+
+    <div class="matrix-pdf">
+      <div class="ylabel">Confiança técnica →</div>
+      <div class="quads">
+        <div class="mq">
+          <div class="k">ALTA CONF · BAIXA VEL</div>
+          <div class="t">Discovery técnico</div>
+          <div class="dots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="mq exec">
+          <div class="k">ALTA CONF · ALTA VEL</div>
+          <div class="t">Executar agora</div>
+          <div class="dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="mq">
+          <div class="k">BAIXA CONF · BAIXA VEL</div>
+          <div class="t">Refinar primeiro</div>
+          <div class="dots"><span></span><span></span></div>
+        </div>
+        <div class="mq">
+          <div class="k">BAIXA CONF · ALTA VEL</div>
+          <div class="t">Prototipar</div>
+          <div class="dots"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div></div>
+      <div></div>
+      <div class="xlabel">Velocidade de implementação →</div>
+    </div>
+
+    <div class="page-footer">
+      <span>IA SCALE MAP · 2026</span>
+      <span>03 / 06</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4 — DAYS 1-3 -->
+<section class="page">
+  <div class="topbar"></div>
+  <div class="page-pad">
+    <div class="page-header">
+      <span>IA SCALE MAP · REDREX</span>
+      <span>03 · A SEMANA · DIAS 1–3</span>
+    </div>
+
+    <span class="eyebrow" style="margin-top: 26px;">SEGUNDA · TERÇA · QUARTA</span>
+    <h2 class="section-title" style="font-size: 36px;">Imersão, mapeamento e <span class="em">priorização.</span></h2>
+
+    <div class="day-compact">
+      <div class="head">
+        <div class="num">01</div>
+        <div class="t">Imersão & <span class="em">contexto</span></div>
+        <div class="label">SEGUNDA</div>
+      </div>
+      <div class="body">
+        <p>Chegamos presencialmente na sua operação. Conversamos com lideranças, circulamos pelas áreas, ouvimos onde dói. Sem slide. Sem pesquisa longa. Objetivo do dia: entender o negócio como quem vai construir — não como quem vai apresentar.</p>
+        <span class="deliv">Briefing consolidado</span>
+      </div>
+    </div>
+
+    <div class="day-compact">
+      <div class="head">
+        <div class="num">02</div>
+        <div class="t">Mapeamento de <span class="em">oportunidades</span></div>
+        <div class="label">TERÇA</div>
+      </div>
+      <div class="body">
+        <p>Sessões de trabalho por área com os stakeholders-chave. Cada oportunidade de IA é documentada com contexto, stakeholders, hipótese de impacto e dependências. Nada de lista genérica — um catálogo estruturado para decidir.</p>
+        <span class="deliv">Catálogo de iniciativas</span>
+      </div>
+    </div>
+
+    <div class="day-compact">
+      <div class="head">
+        <div class="num">03</div>
+        <div class="t">Matriz de <span class="em">priorização</span></div>
+        <div class="label">QUARTA</div>
+      </div>
+      <div class="body">
+        <p>Avaliamos cada iniciativa nos dois eixos — velocidade e confiança. Plotamos na matriz ao vivo, com a liderança na sala. A iniciativa do quadrante "Executar Agora" com maior impacto vira o MVP do dia seguinte.</p>
+        <span class="deliv">Mapa de valor IA</span>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>IA SCALE MAP · 2026</span>
+      <span>04 / 06</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 5 — DAY 4-5 -->
+<section class="page">
+  <div class="topbar"></div>
+  <div class="page-pad">
+    <div class="page-header">
+      <span>IA SCALE MAP · REDREX</span>
+      <span>04 · A SEMANA · DIAS 4–5</span>
+    </div>
+
+    <div class="day-hero" style="margin-top: 20px;">
+      <div class="daynum">04</div>
+      <div class="meta">
+        DIA · QUINTA<br>
+        <span class="v">Prototipagem do MVP</span>
+      </div>
+    </div>
+
+    <h3 class="day-title" style="font-size: 34px; margin-top: 20px;">Do slide para o código. Um <span class="em">MVP</span> rodando.</h3>
+    <p class="day-desc">A iniciativa priorizada vira protótipo técnico. Arquitetura, dados reais, pipeline com LLM, schema, interface mínima. No fim do dia, o time executivo vê o MVP funcionando com os documentos da empresa — não com placeholder.</p>
+
+    <div class="day-body">
+      <div>
+        <div class="k">ARQUITETURA</div>
+        <h4>Engenharia de IA aplicada</h4>
+        <ul>
+          <li>Pipeline LLM + chunking + schema fixo</li>
+          <li>Ingestão dos documentos reais da operação</li>
+          <li>Interface mínima para demonstrar o fluxo</li>
+          <li>Observabilidade de custo e latência</li>
+        </ul>
+      </div>
+      <div>
+        <div class="k">VALIDAÇÃO</div>
+        <h4>Com quem usa de verdade</h4>
+        <ul>
+          <li>Demonstração ao vivo com o time operacional</li>
+          <li>Ciclo rápido de feedback e ajuste</li>
+          <li>Comparação antes × depois em tempo real</li>
+          <li>Identificação dos próximos incrementos</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliv-strip"><span class="name">MVP funcional rodando com dados reais</span></div>
+
+    <div class="day-compact" style="margin-top: 22px;">
+      <div class="head">
+        <div class="num">05</div>
+        <div class="t">Roadmap & <span class="em">apresentação ao C-level</span></div>
+        <div class="label">SEXTA</div>
+      </div>
+      <div class="body">
+        <p>Demonstração oficial do MVP para a diretoria. Apresentamos o roadmap de projetos estratégicos de IA para os próximos 12 meses do cliente — em fases, com estimativa de time, investimento por módulo e entregáveis contratuais. A Bonin sai com decisão de continuidade na mão.</p>
+        <span class="deliv">Roadmap 12 meses + apresentação executiva</span>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>IA SCALE MAP · 2026</span>
+      <span>05 / 06</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 6 — DELIVERABLES + CTA -->
+<section class="page">
+  <div class="topbar"></div>
+  <div class="page-pad">
+    <div class="page-header">
+      <span>IA SCALE MAP · REDREX</span>
+      <span>05 · O QUE VOCÊ RECEBE</span>
+    </div>
+
+    <span class="eyebrow" style="margin-top: 28px;">ENTREGÁVEIS DA SEMANA</span>
+    <h2 class="section-title">5 entregáveis. <span class="em">Contratuais.</span></h2>
+
+    <div class="deliv-grid">
+      <div>
+        <div class="num">01 · MAPEAMENTO</div>
+        <h4>Catálogo completo de iniciativas</h4>
+        <p>Todas as oportunidades de IA documentadas por área, com contexto, stakeholders e hipótese de impacto.</p>
+      </div>
+      <div>
+        <div class="num">02 · PRIORIZAÇÃO</div>
+        <h4>Matriz IA Scale MAP</h4>
+        <p>Iniciativas ranqueadas nos 4 quadrantes por velocidade e confiança técnica — o que vira produto e o que espera.</p>
+      </div>
+      <div>
+        <div class="num">03 · MVP</div>
+        <h4>Plataforma funcional</h4>
+        <p>A iniciativa #1 entregue como protótipo técnico rodando com dados reais da operação — não demo genérico.</p>
+      </div>
+      <div>
+        <div class="num">04 · ROADMAP</div>
+        <h4>Roadmap estratégico de 12 meses</h4>
+        <p>Portfólio de projetos de IA do ano em fases, com time, investimento e entregáveis por módulo — pronto para aprovar na diretoria.</p>
+      </div>
+    </div>
+
+    <div class="final-cta">
+      <div class="t">Próxima semana pode ser <span class="em">a sua</span> semana.</div>
+      <div class="b">
+        <div class="url">redrex.com.br/ia-scale-map</div>
+        <div class="mail">contato@redrex.com.br</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>IA SCALE MAP · 2026 · REDREX</span>
+      <span>06 / 06</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  (async () => {
+    try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch(e){}
+    setTimeout(() => window.print(), 500);
+  })();
+</script>
+
+</body>
+</html>

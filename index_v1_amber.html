@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IA Scale MAP — 1 semana. Um roadmap de IA que cabe na sua operação.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>
+  const TWEAKS = /*EDITMODE-BEGIN*/{
+    "accent": "amber",
+    "heroVariant": "A",
+    "showMatrix": true
+  }/*EDITMODE-END*/;
+</script>
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --bg-elev: #111114;
+    --bg-card: #151518;
+    --line: #222226;
+    --line-strong: #2e2e34;
+    --text: #ededed;
+    --text-dim: #9a9aa2;
+    --text-mute: #5f5f68;
+    --accent: #f5a524;         /* amber */
+    --accent-soft: #f5a52422;
+    --accent-strong: #ffb94a;
+    --ok: #7ac67c;
+    --bad: #d96a5a;
+    --serif: 'Instrument Serif', 'Times New Roman', serif;
+    --sans: 'Inter Tight', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  [data-accent="green"] {
+    --accent: #b5e853;
+    --accent-soft: #b5e85322;
+    --accent-strong: #c8f36a;
+  }
+  [data-accent="violet"] {
+    --accent: #a78bfa;
+    --accent-soft: #a78bfa22;
+    --accent-strong: #c4b0ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  body {
+    font-size: 16px;
+    line-height: 1.5;
+    background-image:
+      radial-gradient(1100px 600px at 80% -10%, var(--accent-soft), transparent 60%),
+      radial-gradient(800px 500px at -10% 40%, rgba(255,255,255,0.02), transparent 60%);
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+
+  .mono { font-family: var(--mono); font-weight: 500; letter-spacing: -0.01em; }
+  .serif { font-family: var(--serif); font-weight: 400; font-style: italic; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .eyebrow .dot { display: inline-block; width:6px; height:6px; border-radius: 50%; background: var(--accent); vertical-align: middle; margin-right: 10px; transform: translateY(-1px); }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  .rule { height: 1px; background: var(--line); width: 100%; }
+  .rule-strong { height: 1px; background: var(--line-strong); width: 100%; }
+
+  /* ------- NAV ------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,10,11,0.7);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; font-size: 15px; }
+  .brand .mark {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: var(--text); color: var(--bg);
+    display: grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 700;
+  }
+  .brand .sub { color: var(--text-mute); font-weight: 400; }
+  .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--text-dim); }
+  .nav-links a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 11px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 500; letter-spacing: -0.01em;
+    border: 1px solid var(--line-strong); background: transparent; color: var(--text);
+    transition: all 0.2s ease;
+  }
+  .btn:hover { border-color: var(--text); }
+  .btn-primary {
+    background: var(--accent); color: #0a0a0b; border-color: var(--accent);
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+  .btn-primary .arrow { transition: transform 0.2s; }
+  .btn-primary:hover .arrow { transform: translateX(2px); }
+
+  /* ------- HERO ------- */
+  .hero { padding: 90px 0 80px; position: relative; }
+  .hero .grid {
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 80px; align-items: start;
+  }
+  .hero h1 {
+    font-family: var(--sans);
+    font-size: clamp(44px, 6.4vw, 92px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    margin: 28px 0 0;
+  }
+  .hero h1 .em { font-family: var(--serif); font-weight: 400; color: var(--accent); font-style: italic; }
+  .hero h1 .strike { color: var(--text-mute); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .hero .sub {
+    font-size: 19px; line-height: 1.45; color: var(--text-dim); max-width: 540px;
+    margin-top: 28px;
+  }
+  .hero-meta {
+    display: flex; gap: 32px; margin-top: 44px;
+    padding-top: 28px; border-top: 1px solid var(--line);
+  }
+  .hero-meta > div { flex: 1; }
+  .hero-meta .n {
+    font-family: var(--sans); font-size: 40px; font-weight: 500; letter-spacing: -0.04em;
+    color: var(--text);
+  }
+  .hero-meta .n .accent { color: var(--accent); }
+  .hero-meta .l { font-family: var(--mono); font-size: 11px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+  .hero-cta { display: flex; gap: 12px; margin-top: 36px; align-items: center; }
+  .hero-cta .muted { font-size: 13px; color: var(--text-mute); font-family: var(--mono); }
+
+  /* right column — "specimen" card */
+  .specimen {
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    border-radius: 18px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .specimen::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.4;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  }
+  .specimen > * { position: relative; z-index: 1; }
+  .spec-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 11px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.12em;
+    padding-bottom: 18px; border-bottom: 1px dashed var(--line-strong);
+  }
+  .spec-head .status { display: flex; align-items: center; gap: 8px; color: var(--accent); }
+  .spec-head .status .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+  .mini-matrix {
+    margin-top: 22px;
+    display: grid; grid-template-columns: 32px 1fr 1fr; grid-template-rows: auto 1fr 1fr 28px;
+    gap: 0;
+    height: 260px;
+  }
+  .mini-matrix .axis-y {
+    grid-row: 2 / 4; grid-column: 1;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: var(--mono); font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.12em;
+    display: grid; place-items: center;
+  }
+  .mini-matrix .axis-x {
+    grid-row: 4; grid-column: 2 / 4;
+    font-family: var(--mono); font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.12em;
+    display: grid; place-items: center;
+    border-top: 1px solid var(--line-strong);
+    padding-top: 8px;
+  }
+  .mini-matrix .header-row {
+    grid-row: 1; font-family: var(--mono); font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.1em;
+    padding-bottom: 8px;
+  }
+  .mini-cell {
+    border: 1px solid var(--line-strong);
+    position: relative;
+    padding: 10px;
+    font-family: var(--mono); font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .mini-cell.execute { background: color-mix(in oklch, var(--accent), transparent 88%); border-color: var(--accent); color: var(--accent-strong); }
+  .mini-cell .dotg { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--text); }
+  .mini-cell.execute .dotg { background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+
+  .spec-caption {
+    margin-top: 18px;
+    font-family: var(--mono); font-size: 11px; color: var(--text-dim); line-height: 1.5;
+  }
+  .spec-caption .b { color: var(--text); }
+
+  /* ------- LOGO STRIP / SOCIAL ------- */
+  .proof {
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono); font-size: 12px; color: var(--text-mute);
+    text-transform: uppercase; letter-spacing: 0.12em;
+  }
+  .proof-row { display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .proof .items { display: flex; gap: 48px; color: var(--text-dim); }
+  .proof .items span { display: flex; align-items: center; gap: 10px; }
+  .proof .items .d { width: 4px; height: 4px; border-radius: 50%; background: var(--text-mute); }
+
+  /* ------- SECTION ------- */
+  .sec { padding: 120px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: grid; grid-template-columns: 0.5fr 1fr; gap: 40px; align-items: end; margin-bottom: 60px; }
+  .sec-head h2 {
+    font-family: var(--sans);
+    font-size: clamp(36px, 4.6vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    margin: 16px 0 0;
+    max-width: 720px;
+  }
+  .sec-head h2 .em { font-family: var(--serif); color: var(--accent); font-style: italic; font-weight: 400; }
+  .sec-head p { color: var(--text-dim); font-size: 16px; max-width: 460px; margin: 0; }
+
+  /* ------- PROBLEMA ------- */
+  .cost-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .cost-cell {
+    padding: 40px 28px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .cost-cell:nth-child(3n) { border-right: none; }
+  .cost-cell .big { font-size: 88px; line-height: 1; font-weight: 500; letter-spacing: -0.04em; color: var(--text); }
+  .cost-cell .big .q { color: var(--accent); }
+  .cost-cell .label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-mute); margin-top: 14px; }
+  .cost-cell .desc { margin-top: 14px; color: var(--text-dim); font-size: 15px; line-height: 1.5; max-width: 320px; }
+
+  .cost-pull {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    margin-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .cost-pull > div {
+    padding: 40px 28px;
+  }
+  .cost-pull > div:first-child { border-right: 1px solid var(--line); }
+  .cost-pull .k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-mute); }
+  .cost-pull .v { font-size: 28px; margin-top: 10px; letter-spacing: -0.02em; line-height: 1.15; }
+  .cost-pull .v .acc { color: var(--accent); }
+
+  /* ------- 5 DIAS ------- */
+  .days {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--bg-elev);
+  }
+  .day {
+    padding: 32px 24px 28px;
+    border-right: 1px solid var(--line);
+    position: relative;
+    min-height: 340px;
+    display: flex; flex-direction: column;
+    transition: background 0.2s;
+  }
+  .day:last-child { border-right: none; }
+  .day:hover { background: var(--bg-card); }
+  .day .num {
+    font-family: var(--mono); font-size: 11px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.14em;
+  }
+  .day .title {
+    font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1;
+    margin-top: 28px;
+  }
+  .day .title .em { font-family: var(--serif); color: var(--accent); font-style: italic; font-weight: 400; }
+  .day .desc { color: var(--text-dim); font-size: 14px; line-height: 1.55; margin-top: 18px; flex: 1; }
+  .day .deliverable {
+    margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line-strong);
+    font-family: var(--mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .day .deliverable::before { content: '→'; }
+
+  /* ------- MATRIX ------- */
+  .matrix-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+  .matrix-explain h3 { font-size: 24px; margin: 0 0 12px; letter-spacing: -0.02em; font-weight: 500; }
+  .matrix-explain p { color: var(--text-dim); font-size: 15px; line-height: 1.55; }
+  .matrix-legend { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .matrix-legend .lg {
+    display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--text-dim);
+  }
+  .matrix-legend .sw {
+    width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line-strong);
+  }
+  .matrix-legend .sw.e { background: var(--accent-soft); border-color: var(--accent); }
+  .matrix-legend .sw.p { background: #2e2e34; }
+  .matrix-legend .sw.d { background: #1a1a1e; }
+  .matrix-legend .sw.r { background: #0f0f12; }
+
+  .matrix {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    position: relative;
+    padding: 48px 48px 44px 48px;
+    background: var(--bg-elev);
+  }
+  .matrix .quadrants {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 1px; background: var(--line-strong);
+    aspect-ratio: 1.05 / 1;
+  }
+  .quad {
+    background: var(--bg-elev);
+    padding: 18px;
+    position: relative;
+    min-height: 0;
+    transition: background 0.2s;
+  }
+  .quad:hover { background: var(--bg-card); }
+  .quad .qhead {
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--text-mute);
+  }
+  .quad .qtitle {
+    font-size: 17px; font-weight: 500; letter-spacing: -0.01em; margin-top: 6px; line-height: 1.15;
+  }
+  .quad.execute { background: color-mix(in oklch, var(--accent), transparent 92%); }
+  .quad.execute .qhead { color: var(--accent); }
+  .quad.execute .qtitle { color: var(--accent-strong); }
+  .quad .items {
+    margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .quad .chip {
+    font-family: var(--mono); font-size: 10px; color: var(--text-dim);
+    padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 999px;
+  }
+  .quad.execute .chip { color: var(--accent-strong); border-color: color-mix(in oklch, var(--accent), transparent 60%); }
+  .axis-label {
+    position: absolute;
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-mute);
+  }
+  .axis-label.y {
+    left: -8px; top: 50%; transform: rotate(-90deg) translateX(50%); transform-origin: left center;
+  }
+  .axis-label.y .low { color: var(--text-mute); }
+  .axis-label.x {
+    bottom: 18px; left: 50%; transform: translateX(-50%);
+  }
+  .matrix-axis-marks {
+    position: absolute; font-family: var(--mono); font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.1em;
+  }
+
+  /* ------- CASE ------- */
+  .case-hero {
+    padding: 48px 0;
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    margin-bottom: 40px;
+  }
+  .case-hero .label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-mute); }
+  .case-hero h3 {
+    font-size: 40px; letter-spacing: -0.03em; font-weight: 500; margin: 14px 0 0; line-height: 1.1;
+  }
+  .case-hero h3 .em { font-family: var(--serif); color: var(--accent); font-style: italic; font-weight: 400; }
+
+  .case-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .case-cell {
+    padding: 36px 24px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .case-cell:last-child { border-right: none; }
+  .case-cell .big { font-size: 72px; line-height: 1; font-weight: 500; letter-spacing: -0.04em; color: var(--accent); }
+  .case-cell .label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-mute); margin-top: 12px; }
+  .case-cell .desc { margin-top: 8px; font-size: 14px; color: var(--text-dim); line-height: 1.45; }
+
+  .case-table {
+    margin-top: 40px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .case-table .row {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+    font-size: 15px;
+  }
+  .case-table .row:last-child { border-bottom: none; }
+  .case-table .row.head {
+    background: var(--bg-elev);
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-mute);
+  }
+  .case-table .row .before { color: var(--text-dim); }
+  .case-table .row .after { color: var(--accent); font-weight: 500; }
+  .case-quote {
+    margin-top: 48px;
+    padding: 40px 0 0;
+    font-family: var(--serif); font-style: italic;
+    font-size: 32px; line-height: 1.25; color: var(--text); letter-spacing: -0.01em;
+    max-width: 920px;
+  }
+
+  /* ------- INVESTIMENTO ------- */
+  .invest {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--bg-elev);
+  }
+  .invest .left {
+    padding: 44px;
+    border-right: 1px solid var(--line);
+    background:
+      radial-gradient(600px 300px at 20% 0%, var(--accent-soft), transparent 70%);
+  }
+  .invest .right { padding: 44px; }
+  .invest .tag { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
+  .invest h3 { font-size: 28px; letter-spacing: -0.02em; font-weight: 500; margin: 14px 0 0; }
+  .invest .price {
+    font-size: 96px; line-height: 1; letter-spacing: -0.05em; font-weight: 500;
+    margin-top: 28px; color: var(--text);
+  }
+  .invest .price .pre { font-size: 24px; color: var(--text-mute); vertical-align: 34px; margin-right: 8px; letter-spacing: -0.02em; }
+  .invest .price .suf { font-size: 18px; color: var(--text-mute); letter-spacing: 0; margin-left: 8px; }
+  .invest .sub { color: var(--text-dim); font-size: 15px; margin-top: 12px; max-width: 340px; line-height: 1.55; }
+  .invest ul { list-style: none; padding: 0; margin: 0; }
+  .invest li {
+    padding: 14px 0; border-bottom: 1px dashed var(--line-strong); display: grid; grid-template-columns: 20px 1fr; gap: 14px; align-items: start;
+    font-size: 15px;
+  }
+  .invest li:last-child { border-bottom: none; }
+  .invest li .c { color: var(--accent); font-family: var(--mono); }
+  .invest li .t { color: var(--text); }
+  .invest li .t .d { display: block; color: var(--text-dim); font-size: 13px; margin-top: 4px; line-height: 1.5; }
+  .invest .note { font-family: var(--mono); font-size: 11px; color: var(--text-mute); margin-top: 24px; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* ------- CTA / FORM ------- */
+  .cta {
+    padding: 120px 0 110px;
+    border-top: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(900px 500px at 50% 100%, var(--accent-soft), transparent 70%);
+    pointer-events: none;
+  }
+  .cta-inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .cta h2 { font-size: clamp(40px, 5.2vw, 72px); letter-spacing: -0.04em; font-weight: 500; line-height: 1.02; margin: 16px 0 24px; }
+  .cta h2 .em { font-family: var(--serif); color: var(--accent); font-style: italic; font-weight: 400; }
+  .cta p { color: var(--text-dim); font-size: 17px; line-height: 1.55; max-width: 440px; }
+
+  .form-card {
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    border-radius: 18px;
+    padding: 32px;
+  }
+  .form-row { margin-bottom: 18px; }
+  .form-row label {
+    display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-mute);
+    margin-bottom: 8px;
+  }
+  .form-row input, .form-row select, .form-row textarea {
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 14px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.15s;
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .form-row textarea { min-height: 100px; resize: vertical; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-submit {
+    width: 100%; padding: 16px;
+    background: var(--accent); color: #0a0a0b;
+    border: none; border-radius: 999px;
+    font-weight: 600; font-size: 15px; letter-spacing: -0.01em;
+    transition: background 0.15s;
+  }
+  .form-submit:hover { background: var(--accent-strong); }
+  .form-foot { font-family: var(--mono); font-size: 11px; color: var(--text-mute); margin-top: 16px; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
+
+  .form-ok {
+    padding: 24px; border: 1px solid var(--accent);
+    background: color-mix(in oklch, var(--accent), transparent 92%);
+    border-radius: 12px;
+    color: var(--text); font-size: 15px; line-height: 1.5;
+    display: none;
+  }
+  .form-ok.show { display: block; }
+
+  /* ------- FOOTER ------- */
+  footer { border-top: 1px solid var(--line); padding: 50px 0 40px; }
+  .foot-row {
+    display: flex; justify-content: space-between; align-items: end;
+    flex-wrap: wrap; gap: 24px;
+    font-family: var(--mono); font-size: 12px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .foot-row .links { display: flex; gap: 28px; }
+  .foot-row .links a:hover { color: var(--text); }
+
+  /* ------- TWEAKS PANEL ------- */
+  #tweaks-panel {
+    position: fixed; bottom: 20px; right: 20px; z-index: 100;
+    background: var(--bg-card); border: 1px solid var(--line-strong);
+    border-radius: 14px; padding: 18px; width: 260px;
+    display: none; box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    font-family: var(--sans);
+  }
+  #tweaks-panel.on { display: block; }
+  #tweaks-panel h4 { margin: 0 0 14px; font-size: 13px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-mute); }
+  .twk-row { margin-bottom: 14px; }
+  .twk-row .lbl { font-size: 11px; font-family: var(--mono); text-transform: uppercase; color: var(--text-mute); letter-spacing: 0.1em; margin-bottom: 8px; }
+  .twk-chips { display: flex; gap: 6px; }
+  .twk-chip {
+    flex: 1; padding: 8px 0; border-radius: 8px; border: 1px solid var(--line-strong);
+    background: transparent; color: var(--text-dim); font-size: 12px; text-align: center;
+  }
+  .twk-chip.on { background: var(--accent); color: #0a0a0b; border-color: var(--accent); font-weight: 600; }
+
+  /* ------- RESPONSIVE ------- */
+  @media (max-width: 960px) {
+    .hero .grid { grid-template-columns: 1fr; gap: 60px; }
+    .sec-head { grid-template-columns: 1fr; gap: 20px; }
+    .days { grid-template-columns: 1fr; }
+    .day { border-right: none; border-bottom: 1px solid var(--line); }
+    .cost-grid, .case-grid { grid-template-columns: 1fr 1fr; }
+    .cost-cell:nth-child(3n) { border-right: 1px solid var(--line); }
+    .cost-cell:nth-child(2n) { border-right: none; }
+    .case-cell:nth-child(2n) { border-right: none; }
+    .matrix-wrap { grid-template-columns: 1fr; }
+    .invest, .cta-inner { grid-template-columns: 1fr; }
+    .invest .left { border-right: none; border-bottom: 1px solid var(--line); }
+    .cost-pull { grid-template-columns: 1fr; }
+    .cost-pull > div:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .nav-links { display: none; }
+    .cost-grid, .case-grid { grid-template-columns: 1fr; }
+    .cost-cell, .case-cell { border-right: none !important; }
+    .case-table .row { grid-template-columns: 1fr; gap: 6px; }
+    .hero-meta { flex-direction: column; gap: 18px; }
+  }
+</style>
+</head>
+<body data-accent="amber">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">
+      <div class="mark">R</div>
+      <span>RedRex</span>
+      <span class="sub">· IA Scale MAP</span>
+    </div>
+    <div class="nav-links">
+      <a href="#como">Como funciona</a>
+      <a href="#matriz">Matriz</a>
+      <a href="#case">Resultados</a>
+      <a href="#investimento">Investimento</a>
+    </div>
+    <a href="#agendar" class="btn btn-primary">Agendar call <span class="arrow">→</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>IA Scale MAP · 1 semana · presencial</div>
+      <h1>
+        Pare de <span class="strike">testar</span> <span class="em">IA.</span><br>
+        Comece a <span class="em">escalar.</span>
+      </h1>
+      <p class="sub">
+        Em 1 semana, presencial, mapeamos as oportunidades reais de IA na sua operação, priorizamos por velocidade e confiança, e entregamos um MVP rodando com dados da sua empresa — não PowerPoint.
+      </p>
+      <div class="hero-cta">
+        <a href="#agendar" class="btn btn-primary">Agendar diagnóstico <span class="arrow">→</span></a>
+        <a href="#como" class="btn">Como funciona</a>
+      </div>
+      <div class="hero-meta">
+        <div>
+          <div class="n"><span class="accent">5</span> dias</div>
+          <div class="l">Presencial, time sênior</div>
+        </div>
+        <div>
+          <div class="n"><span class="accent">1</span> MVP</div>
+          <div class="l">Rodando em produção</div>
+        </div>
+        <div>
+          <div class="n"><span class="accent">8</span> meses</div>
+          <div class="l">Roadmap estruturado</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="specimen">
+      <div class="spec-head">
+        <span>spec · 01 / mapa-valor</span>
+        <span class="status"><span class="pulse"></span> AO VIVO</span>
+      </div>
+
+      <div class="mini-matrix">
+        <div class="axis-y">Confiança técnica →</div>
+        <div class="mini-cell execute" style="grid-column: 3; grid-row: 2;">
+          Executar agora
+          <div class="dotg" style="top: 20%; left: 70%;"></div>
+          <div class="dotg" style="top: 50%; left: 40%;"></div>
+          <div class="dotg" style="top: 65%; left: 75%;"></div>
+          <div class="dotg" style="top: 35%; left: 25%;"></div>
+          <div class="dotg" style="top: 80%; left: 55%;"></div>
+        </div>
+        <div class="mini-cell" style="grid-column: 2; grid-row: 2;">
+          Discovery
+          <div class="dotg" style="top: 30%; left: 50%; background: var(--text-dim);"></div>
+          <div class="dotg" style="top: 60%; left: 30%; background: var(--text-dim);"></div>
+        </div>
+        <div class="mini-cell" style="grid-column: 3; grid-row: 3;">
+          Prototipar
+          <div class="dotg" style="top: 40%; left: 60%; background: var(--text-dim);"></div>
+          <div class="dotg" style="top: 70%; left: 30%; background: var(--text-dim);"></div>
+        </div>
+        <div class="mini-cell" style="grid-column: 2; grid-row: 3;">
+          Refinar
+          <div class="dotg" style="top: 50%; left: 50%; background: var(--text-mute);"></div>
+        </div>
+        <div class="axis-x">Velocidade de implementação →</div>
+      </div>
+
+      <div class="spec-caption">
+        <span class="b">19 iniciativas · 8 áreas · 4 quadrantes.</span><br>
+        Cada iniciativa avaliada em dois eixos objetivos: velocidade e confiança. A matriz decide o que vira MVP.
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PROOF -->
+<div class="proof">
+  <div class="wrap proof-row">
+    <div class="items">
+      <span>Engenharia</span>
+      <span class="d"></span>
+      <span>Construção</span>
+      <span class="d"></span>
+      <span>Geomática</span>
+      <span class="d"></span>
+      <span>Operações</span>
+    </div>
+    <div>Metodologia RedRex · 2026</div>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="sec" id="problema">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>01 / o problema</div>
+      </div>
+      <div>
+        <h2>Todo mês sem IA na operação é <span class="em">receita</span> que não entrou.</h2>
+      </div>
+    </div>
+
+    <div class="cost-grid">
+      <div class="cost-cell">
+        <div class="big">3–5<span style="font-size:0.5em; color: var(--text-mute);">h</span></div>
+        <div class="label">Por documento, manual</div>
+        <div class="desc">Analistas gastam horas lendo editais, contratos, propostas. Toda semana. Em todo processo.</div>
+      </div>
+      <div class="cost-cell">
+        <div class="big">6<span style="font-size:0.5em; color: var(--text-mute);">×</span></div>
+        <div class="label">Releitura do mesmo doc</div>
+        <div class="desc">Cada nova versão, esclarecimento ou aditivo obriga o time a reler o documento inteiro.</div>
+      </div>
+      <div class="cost-cell">
+        <div class="big"><span class="q">?</span></div>
+        <div class="label">Receita não capturada</div>
+        <div class="desc">Processos que você não disputou, propostas que ficaram pela metade, clientes que foram pro concorrente.</div>
+      </div>
+    </div>
+
+    <div class="cost-pull">
+      <div>
+        <div class="k">Capacidade hoje</div>
+        <div class="v">3–5 processos <span style="color: var(--text-mute); font-family: var(--mono); font-size: 14px;">/ analista</span></div>
+      </div>
+      <div>
+        <div class="k">Capacidade com IA</div>
+        <div class="v"><span class="acc">15–20</span> processos <span style="color: var(--text-mute); font-family: var(--mono); font-size: 14px;">/ analista</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 DIAS -->
+<section class="sec" id="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>02 / como funciona</div>
+      </div>
+      <div>
+        <h2>Uma semana. Time sênior <span class="em">dentro</span> da sua operação.</h2>
+        <p style="margin-top: 24px;">Não é workshop. Não é PDF. É engenharia sênior sentando com sua equipe por 5 dias para mapear, priorizar e entregar um MVP funcional — com os dados reais do seu negócio.</p>
+      </div>
+    </div>
+
+    <div class="days">
+      <div class="day">
+        <div class="num">DIA 01 · SEG</div>
+        <div class="title">Imersão & <span class="em">contexto</span></div>
+        <div class="desc">Entendimento do negócio, conversas com lideranças e times, identificação das dores reais e das restrições operacionais.</div>
+        <div class="deliverable">Briefing consolidado</div>
+      </div>
+      <div class="day">
+        <div class="num">DIA 02 · TER</div>
+        <div class="title">Mapeamento de <span class="em">oportunidades</span></div>
+        <div class="desc">Sessões de trabalho com stakeholders por área. Documentamos cada iniciativa com contexto, hipótese e impacto esperado.</div>
+        <div class="deliverable">Catálogo de iniciativas</div>
+      </div>
+      <div class="day">
+        <div class="num">DIA 03 · QUA</div>
+        <div class="title">Matriz de <span class="em">priorização</span></div>
+        <div class="desc">Avaliamos cada iniciativa em dois eixos: velocidade de implementação e confiança técnica. O que vira MVP sai daqui.</div>
+        <div class="deliverable">Mapa de valor IA</div>
+      </div>
+      <div class="day">
+        <div class="num">DIA 04 · QUI</div>
+        <div class="title">Prototipagem do <span class="em">MVP</span></div>
+        <div class="desc">Arquitetura, dados e protótipo funcional da iniciativa #1 — com LLM, schema, pipeline. Rodando com seus documentos.</div>
+        <div class="deliverable">MVP funcional</div>
+      </div>
+      <div class="day">
+        <div class="num">DIA 05 · SEX</div>
+        <div class="title">Roadmap & <span class="em">entrega</span></div>
+        <div class="desc">Demonstração para o C-level, plano de 8 meses estruturado em fases, estimativa de time e entregáveis por módulo.</div>
+        <div class="deliverable">Roadmap 8 meses</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATRIZ -->
+<section class="sec" id="matriz">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>03 / mapa de valor</div>
+      </div>
+      <div>
+        <h2>A matriz que decide onde a IA <span class="em">vai</span> rodar primeiro.</h2>
+      </div>
+    </div>
+
+    <div class="matrix-wrap">
+      <div class="matrix-explain">
+        <h3>Dois eixos. Quatro quadrantes. Zero achismo.</h3>
+        <p>Cada iniciativa é avaliada em <strong style="color:var(--text)">velocidade de implementação</strong> (quanto dá pra testar rápido) e <strong style="color:var(--text)">confiança técnica</strong> (quanto temos clareza de que vai funcionar). A posição na matriz define a estratégia.</p>
+        <div class="matrix-legend">
+          <div class="lg"><div class="sw e"></div> Executar agora — foco do MVP</div>
+          <div class="lg"><div class="sw p"></div> Prototipar — validar rápido</div>
+          <div class="lg"><div class="sw d"></div> Discovery técnico — pesquisa</div>
+          <div class="lg"><div class="sw r"></div> Refinar primeiro — maturar contexto</div>
+        </div>
+      </div>
+
+      <div class="matrix">
+        <div class="quadrants">
+          <div class="quad">
+            <div class="qhead">Alta confiança · Baixa velocidade</div>
+            <div class="qtitle">Discovery técnico</div>
+            <div class="items">
+              <span class="chip">Controle de frota</span>
+              <span class="chip">Qualidade de dados espaciais</span>
+              <span class="chip">Consolidação financeira</span>
+            </div>
+          </div>
+          <div class="quad execute">
+            <div class="qhead">Alta confiança · Alta velocidade</div>
+            <div class="qtitle">Executar agora</div>
+            <div class="items">
+              <span class="chip">Análise de editais</span>
+              <span class="chip">Revisão de propostas</span>
+              <span class="chip">Assistente kick-off</span>
+              <span class="chip">Otimização de trajeto</span>
+              <span class="chip">Checklist automático</span>
+              <span class="chip">Relatórios de obra</span>
+            </div>
+          </div>
+          <div class="quad">
+            <div class="qhead">Menor confiança · Baixa velocidade</div>
+            <div class="qtitle">Refinar primeiro</div>
+            <div class="items">
+              <span class="chip">Planejamento operacional</span>
+              <span class="chip">Tabulação fundiária</span>
+              <span class="chip">Bot institucional</span>
+              <span class="chip">Conversão 3D</span>
+            </div>
+          </div>
+          <div class="quad">
+            <div class="qhead">Menor confiança · Alta velocidade</div>
+            <div class="qtitle">Prototipar</div>
+            <div class="items">
+              <span class="chip">Busca de editais</span>
+              <span class="chip">Auditoria de contratos</span>
+              <span class="chip">Validação de plantas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE -->
+<section class="sec" id="case">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>04 / resultados</div>
+      </div>
+      <div>
+        <h2>Caso real. Números <span class="em">em produção.</span></h2>
+      </div>
+    </div>
+
+    <div class="case-hero">
+      <div class="label">CLIENTE · ENGENHARIA · 200+ COLABORADORES</div>
+      <h3>De 3–5h de análise manual para <span class="em">8 minutos</span>. Com rastreabilidade integral.</h3>
+    </div>
+
+    <div class="case-grid">
+      <div class="case-cell">
+        <div class="big">−90%</div>
+        <div class="label">Tempo de análise</div>
+        <div class="desc">De 3–5h para 8–12 min por documento</div>
+      </div>
+      <div class="case-cell">
+        <div class="big">−97%</div>
+        <div class="label">Tempo de conformidade</div>
+        <div class="desc">De 4–6h em planilha para ~3 minutos</div>
+      </div>
+      <div class="case-cell">
+        <div class="big">4×</div>
+        <div class="label">Capacidade por analista</div>
+        <div class="desc">De 3–5 para 15–20 processos em paralelo</div>
+      </div>
+      <div class="case-cell">
+        <div class="big">100%</div>
+        <div class="label">Auditabilidade</div>
+        <div class="desc">Histórico versionado e rastreável</div>
+      </div>
+    </div>
+
+    <div class="case-table">
+      <div class="row head">
+        <div>Atividade</div>
+        <div>Antes</div>
+        <div>Com a plataforma</div>
+      </div>
+      <div class="row">
+        <div>Análise de um documento</div>
+        <div class="before">3–5 horas por analista</div>
+        <div class="after">8–12 minutos</div>
+      </div>
+      <div class="row">
+        <div>Releitura por esclarecimento</div>
+        <div class="before">Integral, a cada aditivo</div>
+        <div class="after">Instantânea (zero tokens extras)</div>
+      </div>
+      <div class="row">
+        <div>Verificação de conformidade</div>
+        <div class="before">4–6 horas em planilha</div>
+        <div class="after">~3 minutos (1 chamada de IA)</div>
+      </div>
+      <div class="row">
+        <div>Processos simultâneos / analista</div>
+        <div class="before">3–5</div>
+        <div class="after">15–20</div>
+      </div>
+      <div class="row">
+        <div>Rastreabilidade</div>
+        <div class="before">E-mails e planilhas dispersas</div>
+        <div class="after">100% versionado e auditável</div>
+      </div>
+    </div>
+
+    <div class="case-quote">
+      "O processo deixa de ser um gargalo intensivo em mão de obra e se torna uma vantagem competitiva estrutural — sustentada por dados, governança e escala."
+    </div>
+  </div>
+</section>
+
+<!-- INVESTIMENTO -->
+<section class="sec" id="investimento">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>05 / investimento</div>
+      </div>
+      <div>
+        <h2>Um valor. Uma semana. Um <span class="em">roadmap</span> pronto pra executar.</h2>
+      </div>
+    </div>
+
+    <div class="invest">
+      <div class="left">
+        <div class="tag">IA Scale MAP · Programa completo</div>
+        <h3>5 dias presenciais com nossa equipe sênior</h3>
+        <div class="price"><span class="pre">R$</span>20.000<span class="suf">à vista</span></div>
+        <div class="sub">Equipe completa RedRex — Tech Lead, Engenheiro de IA e Engenheiro Fullstack — alocada presencialmente na sua operação por 5 dias.</div>
+        <div class="note">→ Sem mensalidade · Sem surpresa · Entregáveis contratuais</div>
+      </div>
+      <div class="right">
+        <ul>
+          <li>
+            <div class="c">01</div>
+            <div class="t">Mapeamento completo de iniciativas
+              <span class="d">Catálogo de oportunidades documentado por área, com contexto e hipótese de impacto.</span>
+            </div>
+          </li>
+          <li>
+            <div class="c">02</div>
+            <div class="t">Matriz de priorização IA Scale MAP
+              <span class="d">Quadrantes de valor com iniciativas ranqueadas por velocidade e confiança.</span>
+            </div>
+          </li>
+          <li>
+            <div class="c">03</div>
+            <div class="t">MVP funcional rodando
+              <span class="d">A iniciativa #1 entregue como protótipo técnico com dados reais da sua operação.</span>
+            </div>
+          </li>
+          <li>
+            <div class="c">04</div>
+            <div class="t">Roadmap estruturado de 8 meses
+              <span class="d">Plano em fases, estimativa de time, custo e entregáveis por módulo.</span>
+            </div>
+          </li>
+          <li>
+            <div class="c">05</div>
+            <div class="t">Apresentação executiva ao C-level
+              <span class="d">Demonstração do MVP e plano de continuidade direto na diretoria no 5º dia.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / FORM -->
+<section class="cta" id="agendar">
+  <div class="wrap cta-inner">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>próximo passo</div>
+      <h2>Uma call de <span class="em">30 min.</span><br>Você sai com clareza.</h2>
+      <p>Conversamos sobre sua operação, validamos se o IA Scale MAP faz sentido agora, e montamos um diagnóstico inicial gratuito — mesmo que a gente não trabalhe junto.</p>
+      <div style="margin-top: 32px; font-family: var(--mono); font-size: 12px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.8;">
+        → Resposta em 24h<br>
+        → Sem compromisso<br>
+        → Time sênior RedRex
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="form">
+        <div class="form-grid">
+          <div class="form-row">
+            <label>Nome</label>
+            <input required name="nome" type="text" placeholder="Seu nome" />
+          </div>
+          <div class="form-row">
+            <label>Cargo</label>
+            <input required name="cargo" type="text" placeholder="CEO, COO, CTO…" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Empresa</label>
+          <input required name="empresa" type="text" placeholder="Razão social" />
+        </div>
+        <div class="form-grid">
+          <div class="form-row">
+            <label>E-mail</label>
+            <input required name="email" type="email" placeholder="voce@empresa.com" />
+          </div>
+          <div class="form-row">
+            <label>Telefone</label>
+            <input required name="tel" type="tel" placeholder="(11) 99999-9999" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Tamanho da operação</label>
+          <select name="tamanho">
+            <option>até 50 colaboradores</option>
+            <option>50–200 colaboradores</option>
+            <option>200–500 colaboradores</option>
+            <option>500+ colaboradores</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Onde acha que a IA pode entrar? (opcional)</label>
+          <textarea name="contexto" placeholder="Conta um pouco sobre o processo que mais consome tempo hoje…"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Agendar diagnóstico →</button>
+        <div class="form-foot">Resposta em até 24h úteis</div>
+      </form>
+      <div class="form-ok" id="form-ok">
+        <strong>Recebido.</strong> Entraremos em contato em até 24h úteis pelo e-mail informado.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-row">
+    <div class="brand" style="font-size: 13px;">
+      <div class="mark">R</div>
+      <span>RedRex</span>
+      <span class="sub">· 2026</span>
+    </div>
+    <div class="links">
+      <a href="#como">Metodologia</a>
+      <a href="#case">Case</a>
+      <a href="#investimento">Investimento</a>
+      <a href="#agendar">Contato</a>
+    </div>
+    <div>contato@redrex.com.br</div>
+  </div>
+</footer>
+
+<!-- TWEAKS PANEL -->
+<div id="tweaks-panel">
+  <h4>Tweaks</h4>
+  <div class="twk-row">
+    <div class="lbl">Cor accent</div>
+    <div class="twk-chips" id="twk-accent">
+      <button class="twk-chip" data-val="amber">Âmbar</button>
+      <button class="twk-chip" data-val="green">Lime</button>
+      <button class="twk-chip" data-val="violet">Violeta</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // form
+  document.getElementById('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('form').style.display = 'none';
+    document.getElementById('form-ok').classList.add('show');
+  });
+
+  // tweaks
+  const panel = document.getElementById('tweaks-panel');
+  const body = document.body;
+
+  function applyTweaks(t) {
+    body.setAttribute('data-accent', t.accent || 'amber');
+    document.querySelectorAll('#twk-accent .twk-chip').forEach(c => {
+      c.classList.toggle('on', c.dataset.val === (t.accent || 'amber'));
+    });
+  }
+  applyTweaks(TWEAKS);
+
+  window.addEventListener('message', (e) => {
+    if (!e.data || !e.data.type) return;
+    if (e.data.type === '__activate_edit_mode') panel.classList.add('on');
+    if (e.data.type === '__deactivate_edit_mode') panel.classList.remove('on');
+  });
+  window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+  document.getElementById('twk-accent').addEventListener('click', (e) => {
+    const b = e.target.closest('.twk-chip');
+    if (!b) return;
+    TWEAKS.accent = b.dataset.val;
+    applyTweaks(TWEAKS);
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { accent: b.dataset.val } }, '*');
+  });
+</script>
+</body>
+</html>

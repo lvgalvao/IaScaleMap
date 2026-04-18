@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>IA Scale MAP · Logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; padding:0; background:#f0eee9; font-family: 'Inter Tight', system-ui, sans-serif; }
+  /* hide focus outlines on the canvas interaction */
+  .design-canvas:focus { outline: none; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const RED = '#e63946';
+const BLACK = '#0a0a0a';
+const WHITE = '#ffffff';
+const SANS = "'Inter Tight', system-ui, sans-serif";
+const MONO = "'IBM Plex Mono', ui-monospace, monospace";
+const SERIF = "'Instrument Serif', Georgia, serif";
+
+// =====================================================================
+// MARKS (symbols) — each is a self-contained SVG marker
+// =====================================================================
+
+// 01 — Matriz 4 quadrantes, ponto no quadrante superior direito
+function MarkQuadrant({ size=96, dark=false, strokeColor, dotColor=RED }) {
+  const stroke = strokeColor || (dark ? WHITE : BLACK);
+  return (
+    <svg width={size} height={size} viewBox="0 0 96 96" fill="none">
+      {/* outer frame */}
+      <rect x="6" y="6" width="84" height="84" stroke={stroke} strokeWidth="4"/>
+      {/* crosshair */}
+      <line x1="48" y1="6" x2="48" y2="90" stroke={stroke} strokeWidth="4"/>
+      <line x1="6" y1="48" x2="90" y2="48" stroke={stroke} strokeWidth="4"/>
+      {/* executar dot */}
+      <circle cx="69" cy="27" r="10" fill={dotColor}/>
+    </svg>
+  );
+}
+
+// 02 — Matriz com dot crescente (trajetória)
+function MarkQuadrantPath({ size=96, dark=false, dotColor=RED }) {
+  const stroke = dark ? WHITE : BLACK;
+  return (
+    <svg width={size} height={size} viewBox="0 0 96 96" fill="none">
+      <rect x="6" y="6" width="84" height="84" stroke={stroke} strokeWidth="4"/>
+      <line x1="48" y1="6" x2="48" y2="90" stroke={stroke} strokeWidth="4"/>
+      <line x1="6" y1="48" x2="90" y2="48" stroke={stroke} strokeWidth="4"/>
+      {/* dots growing */}
+      <circle cx="22" cy="74" r="3" fill={stroke} opacity="0.4"/>
+      <circle cx="36" cy="62" r="4" fill={stroke} opacity="0.6"/>
+      <circle cx="56" cy="38" r="6" fill={dotColor} opacity="0.7"/>
+      <circle cx="72" cy="24" r="9" fill={dotColor}/>
+    </svg>
+  );
+}
+
+// 03 — Filled quadrant (executar quadrant é preenchido)
+function MarkFilledQuad({ size=96, dark=false, dotColor=RED }) {
+  const stroke = dark ? WHITE : BLACK;
+  const bg = dark ? BLACK : WHITE;
+  return (
+    <svg width={size} height={size} viewBox="0 0 96 96" fill="none">
+      <rect x="6" y="6" width="84" height="84" stroke={stroke} strokeWidth="4" fill={bg}/>
+      {/* executar = top-right filled */}
+      <rect x="48" y="6" width="42" height="42" fill={dotColor}/>
+      <line x1="48" y1="6" x2="48" y2="90" stroke={stroke} strokeWidth="4"/>
+      <line x1="6" y1="48" x2="90" y2="48" stroke={stroke} strokeWidth="4"/>
+    </svg>
+  );
+}
+
+// 04 — Dense dots — mapa de calor
+function MarkHeatmap({ size=96, dark=false }) {
+  const stroke = dark ? WHITE : BLACK;
+  const dim = dark ? '#444' : '#bbb';
+  return (
+    <svg width={size} height={size} viewBox="0 0 96 96" fill="none">
+      <rect x="6" y="6" width="84" height="84" stroke={stroke} strokeWidth="4"/>
+      <line x1="48" y1="6" x2="48" y2="90" stroke={stroke} strokeWidth="2"/>
+      <line x1="6" y1="48" x2="90" y2="48" stroke={stroke} strokeWidth="2"/>
+      {/* dispersed dots */}
+      {[
+        [20,74,3,dim],[28,80,2.5,dim],[34,68,2.5,dim],[22,60,2,dim],
+        [32,34,3,dim],[22,24,2.5,dim],[38,20,2.5,dim],[28,40,2,dim],
+        [58,68,3,dim],[74,78,2.5,dim],[68,60,2,dim],[82,72,2.5,dim],
+        [58,36,4,RED],[68,28,5,RED],[78,20,4,RED],[74,42,3,RED],[84,36,3.5,RED],[66,18,3,RED],
+      ].map(([x,y,r,c], i) => <circle key={i} cx={x} cy={y} r={r} fill={c}/>)}
+    </svg>
+  );
+}
+
+// 05 — Axis arrows (mais direcional)
+function MarkAxisArrows({ size=96, dark=false }) {
+  const stroke = dark ? WHITE : BLACK;
+  return (
+    <svg width={size} height={size} viewBox="0 0 96 96" fill="none">
+      {/* axis */}
+      <line x1="16" y1="80" x2="16" y2="14" stroke={stroke} strokeWidth="4"/>
+      <polyline points="10,22 16,14 22,22" stroke={stroke} strokeWidth="4" fill="none" strokeLinejoin="miter"/>
+      <line x1="16" y1="80" x2="82" y2="80" stroke={stroke} strokeWidth="4"/>
+      <polyline points="74,74 82,80 74,86" stroke={stroke} strokeWidth="4" fill="none" strokeLinejoin="miter"/>
+      {/* growth dots */}
+      <circle cx="30" cy="66" r="3" fill={stroke} opacity="0.3"/>
+      <circle cx="44" cy="52" r="4" fill={stroke} opacity="0.55"/>
+      <circle cx="60" cy="36" r="6" fill={RED} opacity="0.7"/>
+      <circle cx="74" cy="22" r="9" fill={RED}/>
+    </svg>
+  );
+}
+
+// 06 — Monograma ISM / M de mapa com ponto
+function MarkMonogram({ size=96, dark=false }) {
+  const stroke = dark ? WHITE : BLACK;
+  return (
+    <svg width={size} height={size} viewBox="0 0 96 96" fill="none">
+      {/* M shape via quadrants */}
+      <rect x="6" y="6" width="84" height="84" stroke={stroke} strokeWidth="4"/>
+      <path d="M 14 80 L 14 20 L 48 56 L 82 20 L 82 80"
+            stroke={stroke} strokeWidth="7" fill="none"
+            strokeLinejoin="miter" strokeLinecap="square"/>
+      {/* accent dot on right peak */}
+      <circle cx="82" cy="20" r="7" fill={RED}/>
+    </svg>
+  );
+}
+
+// =====================================================================
+// WORDMARKS
+// =====================================================================
+
+// Wordmark A — uppercase Inter Tight, "Scale" em vermelho
+function WordmarkA({ size=1, dark=false, accent=RED }) {
+  const color = dark ? WHITE : BLACK;
+  return (
+    <div style={{
+      fontFamily: SANS, fontWeight: 700, fontSize: 44*size,
+      letterSpacing: '-0.035em', color, lineHeight: 0.9,
+      textTransform:'uppercase',
+    }}>
+      IA <span style={{color: accent}}>Scale</span> MAP
+    </div>
+  );
+}
+
+// Wordmark B — stacked, Scale serif italic
+function WordmarkB({ size=1, dark=false, accent=RED }) {
+  const color = dark ? WHITE : BLACK;
+  return (
+    <div style={{
+      fontFamily: SANS, fontWeight: 600, fontSize: 36*size,
+      letterSpacing: '-0.035em', color, lineHeight: 1,
+    }}>
+      <div>IA <span style={{fontFamily: SERIF, fontStyle:'italic', fontWeight:400, color: accent}}>Scale</span></div>
+      <div>MAP</div>
+    </div>
+  );
+}
+
+// Wordmark C — mono, tight tracking
+function WordmarkC({ size=1, dark=false, accent=RED }) {
+  const color = dark ? WHITE : BLACK;
+  return (
+    <div style={{
+      fontFamily: MONO, fontWeight: 600, fontSize: 28*size,
+      letterSpacing: '-0.02em', color, lineHeight: 1,
+      textTransform:'uppercase',
+    }}>
+      IA·SCALE·<span style={{color: accent}}>MAP</span>
+    </div>
+  );
+}
+
+// Wordmark D — single weight, dot separator
+function WordmarkD({ size=1, dark=false, accent=RED }) {
+  const color = dark ? WHITE : BLACK;
+  return (
+    <div style={{
+      fontFamily: SANS, fontWeight: 500, fontSize: 40*size,
+      letterSpacing: '-0.04em', color, lineHeight: 0.9,
+      display:'flex', alignItems:'center', gap: 10*size,
+    }}>
+      IA <span style={{width:6*size, height:6*size, background: accent, borderRadius:'50%'}}></span> SCALE <span style={{width:6*size, height:6*size, background: accent, borderRadius:'50%'}}></span> MAP
+    </div>
+  );
+}
+
+// =====================================================================
+// LOGO COMPOSITIONS
+// =====================================================================
+
+const LogoCard = ({ children, dark=false, pad=56, height=220, width=420 }) => (
+  <div style={{
+    width, height,
+    background: dark ? BLACK : WHITE,
+    display:'grid', placeItems:'center',
+    padding: pad, boxSizing:'border-box',
+  }}>
+    {children}
+  </div>
+);
+
+// Full lockup horizontal
+function Lockup({ Mark, Wordmark, dark=false, gap=20, size=1 }) {
+  return (
+    <div style={{display:'flex', alignItems:'center', gap}}>
+      <Mark size={72*size} dark={dark}/>
+      <Wordmark size={size} dark={dark}/>
+    </div>
+  );
+}
+
+// Stacked lockup
+function LockupStacked({ Mark, Wordmark, dark=false, size=1 }) {
+  return (
+    <div style={{display:'flex', flexDirection:'column', alignItems:'flex-start', gap: 18*size}}>
+      <Mark size={64*size} dark={dark}/>
+      <Wordmark size={size} dark={dark}/>
+    </div>
+  );
+}
+
+// Tagline lockup (com RedRex endorsement)
+function LockupEndorsed({ Mark, Wordmark, dark=false }) {
+  return (
+    <div style={{display:'flex', alignItems:'center', gap: 20}}>
+      <Mark size={72} dark={dark}/>
+      <div>
+        <Wordmark/>
+        <div style={{
+          fontFamily: MONO, fontSize: 10, color: dark?'#888':'#666',
+          letterSpacing: '0.2em', textTransform:'uppercase', marginTop: 10,
+          display:'flex', alignItems:'center', gap:6
+        }}>
+          <span style={{width:5, height:5, background:RED, borderRadius:2}}/> UM PRODUTO REDREX
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// =====================================================================
+// CANVAS
+// =====================================================================
+
+function Heading() {
+  return (
+    <div style={{padding:'0 60px', marginBottom: 40}}>
+      <div style={{fontFamily: MONO, fontSize:11, letterSpacing:'0.3em', textTransform:'uppercase', color:'#888'}}>
+        <span style={{display:'inline-block', width:6, height:6, background: RED, borderRadius:'50%', marginRight:10, verticalAlign:'middle'}}/>
+        Exploração de Logo · 6 direções
+      </div>
+      <div style={{fontFamily: SANS, fontSize: 48, fontWeight:500, letterSpacing:'-0.03em', color:'#1a1a1a', marginTop:8}}>
+        IA Scale MAP <span style={{fontFamily: SERIF, fontStyle:'italic', color: RED, fontWeight:400}}>identity</span>
+      </div>
+      <div style={{fontFamily: SANS, fontSize: 14, color:'#666', maxWidth: 680, marginTop:8, lineHeight:1.5}}>
+        Lockup (símbolo + wordmark). Matriz 4-quadrantes como conceito principal. Paleta RedRex: preto, branco, vermelho #e63946. 
+        Tipografia: Inter Tight + Instrument Serif + IBM Plex Mono. Cada opção apresentada em positivo, negativo e reduzida.
+      </div>
+    </div>
+  );
+}
+
+function VariationSection({ num, title, subtitle, Mark, Wordmark, note }) {
+  return (
+    <DCSection title={`${num} · ${title}`} subtitle={subtitle}>
+      <DCArtboard label="Lockup horizontal · positivo" width={560} height={240}>
+        <LogoCard width={560} height={240}>
+          <Lockup Mark={Mark} Wordmark={Wordmark}/>
+        </LogoCard>
+      </DCArtboard>
+      <DCArtboard label="Negativo" width={560} height={240}>
+        <LogoCard width={560} height={240} dark>
+          <Lockup Mark={Mark} Wordmark={Wordmark} dark/>
+        </LogoCard>
+      </DCArtboard>
+      <DCArtboard label="Stacked" width={380} height={240}>
+        <LogoCard width={380} height={240}>
+          <LockupStacked Mark={Mark} Wordmark={Wordmark}/>
+        </LogoCard>
+      </DCArtboard>
+      <DCArtboard label="Reduzido · 32px" width={260} height={240}>
+        <LogoCard width={260} height={240}>
+          <Lockup Mark={Mark} Wordmark={Wordmark} size={0.5} gap={10}/>
+        </LogoCard>
+      </DCArtboard>
+      <DCArtboard label="Marca sozinha (favicon)" width={260} height={240}>
+        <LogoCard width={260} height={240}>
+          <Mark size={120}/>
+        </LogoCard>
+      </DCArtboard>
+      {note && (
+        <DCPostIt top={-10} right={120} rotate={3}>
+          {note}
+        </DCPostIt>
+      )}
+    </DCSection>
+  );
+}
+
+function App() {
+  return (
+    <DesignCanvas>
+      <div style={{paddingTop: 20}}>
+        <Heading/>
+
+        <VariationSection
+          num="01"
+          title="Quadrant · the literal mark"
+          subtitle="Matriz 2×2 com ponto vermelho no quadrante 'executar'. Leitura direta, geométrico."
+          Mark={MarkQuadrant}
+          Wordmark={WordmarkA}
+        />
+
+        <VariationSection
+          num="02"
+          title="Trajectory · dots crescendo"
+          subtitle="Pontos que crescem da origem até o canto 'executar'. Sugere prioritização + escala."
+          Mark={MarkQuadrantPath}
+          Wordmark={WordmarkA}
+        />
+
+        <VariationSection
+          num="03"
+          title="Filled · executar preenchido"
+          subtitle="Quadrante superior-direito é preenchido em vermelho. Mais ousado, logo reconhecível à distância."
+          Mark={MarkFilledQuad}
+          Wordmark={WordmarkB}
+        />
+
+        <VariationSection
+          num="04"
+          title="Heatmap · 19 iniciativas"
+          subtitle="19 pontos dispersos, vermelhos concentrados no quadrante de valor. Conta a história do método."
+          Mark={MarkHeatmap}
+          Wordmark={WordmarkA}
+        />
+
+        <VariationSection
+          num="05"
+          title="Axis · crescimento direcional"
+          subtitle="Só os eixos X e Y, sem grade. Pontos crescendo na diagonal. Mais literal sobre 'scale'."
+          Mark={MarkAxisArrows}
+          Wordmark={WordmarkD}
+        />
+
+        <VariationSection
+          num="06"
+          title="Monogram · M de map"
+          subtitle="Letra M dentro da matriz, picos formando a assinatura. Mais difícil de decifrar mas mais ownable."
+          Mark={MarkMonogram}
+          Wordmark={WordmarkC}
+        />
+
+        {/* Endorsement examples */}
+        <DCSection title="Endorsement · 'um produto RedRex'" subtitle="Como a marca filha aparece junto da marca-mãe.">
+          <DCArtboard label="Lockup com endorsement" width={560} height={240}>
+            <LogoCard width={560} height={240}>
+              <LockupEndorsed Mark={MarkQuadrant} Wordmark={WordmarkA}/>
+            </LogoCard>
+          </DCArtboard>
+          <DCArtboard label="Versão escura" width={560} height={240}>
+            <LogoCard width={560} height={240} dark>
+              <LockupEndorsed Mark={MarkQuadrant} Wordmark={WordmarkA} dark/>
+            </LogoCard>
+          </DCArtboard>
+          <DCArtboard label="Aplicação · header site" width={800} height={240}>
+            <div style={{
+              width: 800, height: 240, background: BLACK, color: WHITE,
+              display:'flex', flexDirection:'column',
+            }}>
+              <div style={{height: 6, background: RED}}/>
+              <div style={{padding:'24px 32px', display:'flex', alignItems:'center', justifyContent:'space-between', flex:1}}>
+                <div style={{display:'flex', alignItems:'center', gap:14}}>
+                  <MarkQuadrant size={40} dark/>
+                  <div style={{fontFamily: SANS, fontWeight:700, fontSize:20, letterSpacing:'-0.03em', textTransform:'uppercase'}}>
+                    IA <span style={{color: RED}}>Scale</span> MAP
+                  </div>
+                </div>
+                <div style={{fontFamily: MONO, fontSize:10, letterSpacing:'0.2em', color:'#888', textTransform:'uppercase'}}>um produto redrex</div>
+              </div>
+              <div style={{padding:'0 32px 24px', fontFamily: SANS, fontSize: 32, fontWeight:500, letterSpacing:'-0.02em'}}>
+                Pare de testar IA. <span style={{fontFamily: SERIF, fontStyle:'italic', color: RED, fontWeight:400}}>Comece a ter resultados.</span>
+              </div>
+            </div>
+          </DCArtboard>
+        </DCSection>
+
+        {/* Favicons comparison */}
+        <DCSection title="Favicons · 32px, 64px, 128px" subtitle="Como cada marca sobrevive em escala reduzida.">
+          {[MarkQuadrant, MarkQuadrantPath, MarkFilledQuad, MarkHeatmap, MarkAxisArrows, MarkMonogram].map((M, i) => (
+            <DCArtboard key={i} label={`0${i+1}`} width={280} height={280}>
+              <div style={{
+                width:280, height:280, background:WHITE,
+                display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:24,
+              }}>
+                <div style={{display:'flex', alignItems:'center', gap:20}}>
+                  <M size={32}/>
+                  <M size={64}/>
+                  <M size={128}/>
+                </div>
+                <div style={{display:'flex', alignItems:'center', gap:20, background:BLACK, padding:'16px 24px'}}>
+                  <M size={32} dark/>
+                  <M size={64} dark/>
+                </div>
+              </div>
+            </DCArtboard>
+          ))}
+        </DCSection>
+      </div>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

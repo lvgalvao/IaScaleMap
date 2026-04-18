@@ -115,7 +115,6 @@
   .brand .sub { color: var(--text-mute); font-weight: 400; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; }
   .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--text-dim); }
   .nav-links a:hover { color: var(--text); }
-  .nav-actions { display: flex; align-items: center; gap: 12px; }
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 13px 22px; border-radius: 999px;
@@ -704,24 +703,11 @@
     <div class="nav-links">
       <a href="#como">Como funciona</a>
       <a href="#matriz">Matriz</a>
-      <a href="#case">Resultados</a>
       <a href="#investimento">Investimento</a>
     </div>
-    <div class="nav-actions">
-      <a href="apresentacao.pdf" class="btn" download>Baixar PDF</a>
-      <a href="#agendar" class="btn btn-primary">Agendar call <span class="arrow">→</span></a>
-    </div>
+    <a href="#agendar" class="btn btn-primary">Agendar call <span class="arrow">→</span></a>
   </div>
 </nav>
-
-<!-- VIDEO HERO (first fold) -->
-<section class="video-hero">
-  <iframe src="hero-loop.html?embed=1" title="IA Scale MAP" loading="eager" frameborder="0"></iframe>
-  <div class="video-hero-scroll">
-    <span>Role para continuar</span>
-    <span class="arrow">↓</span>
-  </div>
-</section>
 
 <!-- HERO -->
 <header class="hero">
@@ -738,6 +724,7 @@
       <div class="hero-cta">
         <a href="#agendar" class="btn btn-primary">Agendar diagnóstico <span class="arrow">→</span></a>
         <a href="#como" class="btn">Como funciona</a>
+        <a href="metodologia.pdf" download class="btn">Baixar metodologia ↓</a>
       </div>
       <div class="hero-meta">
         <div>
@@ -749,8 +736,8 @@
           <div class="l">Rodando em produção</div>
         </div>
         <div>
-          <div class="n"><span class="accent">8</span> meses</div>
-          <div class="l">Roadmap estruturado</div>
+          <div class="n"><span class="accent">12</span> meses</div>
+          <div class="l">Roadmap estratégico do ano</div>
         </div>
       </div>
     </div>
@@ -857,8 +844,8 @@
       <div class="day">
         <div class="num">DIA 05 · SEX</div>
         <div class="title">Roadmap & <span class="em">entrega</span></div>
-        <div class="desc">Demonstração para o C-level, plano de 8 meses estruturado em fases, estimativa de time e entregáveis por módulo.</div>
-        <div class="deliverable">Roadmap 8 meses</div>
+        <div class="desc">Demonstração para o C-level e roadmap de projetos estratégicos de IA para o próximo ano do cliente — fases, estimativa de time e entregáveis por módulo.</div>
+        <div class="deliverable">Roadmap 12 meses</div>
       </div>
     </div>
   </div>
@@ -894,123 +881,44 @@
             <div class="qhead">Alta confiança · Baixa velocidade</div>
             <div class="qtitle">Discovery técnico</div>
             <div class="items">
-              <span class="chip">Controle de frota</span>
-              <span class="chip">Qualidade de dados espaciais</span>
-              <span class="chip">Consolidação financeira</span>
+              <span class="chip">Previsão de demanda</span>
+              <span class="chip">Detecção de anomalias</span>
+              <span class="chip">Integração com sistemas legados</span>
             </div>
           </div>
           <div class="quad execute">
             <div class="qhead">Alta confiança · Alta velocidade</div>
             <div class="qtitle">Executar agora</div>
             <div class="items">
-              <span class="chip">Análise de editais</span>
-              <span class="chip">Revisão de propostas</span>
-              <span class="chip">Assistente kick-off</span>
-              <span class="chip">Otimização de trajeto</span>
-              <span class="chip">Checklist automático</span>
-              <span class="chip">Relatórios de obra</span>
+              <span class="chip">Sumarização de documentos</span>
+              <span class="chip">Assistente de atendimento</span>
+              <span class="chip">Classificação de e-mails</span>
+              <span class="chip">Geração de relatórios</span>
+              <span class="chip">Extração de dados</span>
+              <span class="chip">Resposta a propostas</span>
             </div>
           </div>
           <div class="quad">
             <div class="qhead">Menor confiança · Baixa velocidade</div>
             <div class="qtitle">Refinar primeiro</div>
             <div class="items">
-              <span class="chip">Planejamento operacional</span>
-              <span class="chip">Tabulação fundiária</span>
-              <span class="chip">Bot institucional</span>
-              <span class="chip">Conversão 3D</span>
+              <span class="chip">Agentes autônomos</span>
+              <span class="chip">Análise preditiva de churn</span>
+              <span class="chip">Otimização de processos</span>
+              <span class="chip">Automação de rotinas</span>
             </div>
           </div>
           <div class="quad">
             <div class="qhead">Menor confiança · Alta velocidade</div>
             <div class="qtitle">Prototipar</div>
             <div class="items">
-              <span class="chip">Busca de editais</span>
-              <span class="chip">Auditoria de contratos</span>
-              <span class="chip">Validação de plantas</span>
+              <span class="chip">Busca semântica interna</span>
+              <span class="chip">Copilot comercial</span>
+              <span class="chip">Validação automática</span>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- CASE -->
-<section class="sec" id="case">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="eyebrow"><span class="dot"></span>04 / resultados</div>
-      </div>
-      <div>
-        <h2>Caso real. Números <span class="em">em produção.</span></h2>
-      </div>
-    </div>
-
-    <div class="case-hero">
-      <div class="label">CLIENTE · ENGENHARIA · 200+ COLABORADORES</div>
-      <h3>De 3–5h de análise manual para <span class="em">8 minutos</span>. Com rastreabilidade integral.</h3>
-    </div>
-
-    <div class="case-grid">
-      <div class="case-cell">
-        <div class="big">−90%</div>
-        <div class="label">Tempo de análise</div>
-        <div class="desc">De 3–5h para 8–12 min por documento</div>
-      </div>
-      <div class="case-cell">
-        <div class="big">−97%</div>
-        <div class="label">Tempo de conformidade</div>
-        <div class="desc">De 4–6h em planilha para ~3 minutos</div>
-      </div>
-      <div class="case-cell">
-        <div class="big">4×</div>
-        <div class="label">Capacidade por analista</div>
-        <div class="desc">De 3–5 para 15–20 processos em paralelo</div>
-      </div>
-      <div class="case-cell">
-        <div class="big">100%</div>
-        <div class="label">Auditabilidade</div>
-        <div class="desc">Histórico versionado e rastreável</div>
-      </div>
-    </div>
-
-    <div class="case-table">
-      <div class="row head">
-        <div>Atividade</div>
-        <div>Antes</div>
-        <div>Com a plataforma</div>
-      </div>
-      <div class="row">
-        <div>Análise de um documento</div>
-        <div class="before">3–5 horas por analista</div>
-        <div class="after">8–12 minutos</div>
-      </div>
-      <div class="row">
-        <div>Releitura por esclarecimento</div>
-        <div class="before">Integral, a cada aditivo</div>
-        <div class="after">Instantânea (zero tokens extras)</div>
-      </div>
-      <div class="row">
-        <div>Verificação de conformidade</div>
-        <div class="before">4–6 horas em planilha</div>
-        <div class="after">~3 minutos (1 chamada de IA)</div>
-      </div>
-      <div class="row">
-        <div>Processos simultâneos / analista</div>
-        <div class="before">3–5</div>
-        <div class="after">15–20</div>
-      </div>
-      <div class="row">
-        <div>Rastreabilidade</div>
-        <div class="before">E-mails e planilhas dispersas</div>
-        <div class="after">100% versionado e auditável</div>
-      </div>
-    </div>
-
-    <div class="case-quote">
-      "O processo deixa de ser um gargalo intensivo em mão de obra e se torna uma vantagem competitiva estrutural — sustentada por dados, governança e escala."
     </div>
   </div>
 </section>
@@ -1020,7 +928,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="eyebrow"><span class="dot"></span>05 / investimento</div>
+        <div class="eyebrow"><span class="dot"></span>04 / investimento</div>
       </div>
       <div>
         <h2>Um valor. Uma semana. Um <span class="em">roadmap</span> pronto pra executar.</h2>
@@ -1057,8 +965,8 @@
           </li>
           <li>
             <div class="c">04</div>
-            <div class="t">Roadmap estruturado de 8 meses
-              <span class="d">Plano em fases, estimativa de time, custo e entregáveis por módulo.</span>
+            <div class="t">Roadmap estratégico de IA para os próximos 12 meses
+              <span class="d">Portfólio de projetos estratégicos do cliente em fases, com estimativa de time, custo e entregáveis por módulo.</span>
             </div>
           </li>
           <li>
@@ -1087,51 +995,9 @@
       </div>
     </div>
 
-    <div class="form-card">
-      <form id="form">
-        <div class="form-grid">
-          <div class="form-row">
-            <label>Nome</label>
-            <input required name="nome" type="text" placeholder="Seu nome" />
-          </div>
-          <div class="form-row">
-            <label>Cargo</label>
-            <input required name="cargo" type="text" placeholder="CEO, COO, CTO…" />
-          </div>
-        </div>
-        <div class="form-row">
-          <label>Empresa</label>
-          <input required name="empresa" type="text" placeholder="Razão social" />
-        </div>
-        <div class="form-grid">
-          <div class="form-row">
-            <label>E-mail</label>
-            <input required name="email" type="email" placeholder="voce@empresa.com" />
-          </div>
-          <div class="form-row">
-            <label>Telefone</label>
-            <input required name="tel" type="tel" placeholder="(11) 99999-9999" />
-          </div>
-        </div>
-        <div class="form-row">
-          <label>Tamanho da operação</label>
-          <select name="tamanho">
-            <option>até 50 colaboradores</option>
-            <option>50–200 colaboradores</option>
-            <option>200–500 colaboradores</option>
-            <option>500+ colaboradores</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label>Onde acha que a IA pode entrar? (opcional)</label>
-          <textarea name="contexto" placeholder="Conta um pouco sobre o processo que mais consome tempo hoje…"></textarea>
-        </div>
-        <button type="submit" class="form-submit">Agendar diagnóstico →</button>
-        <div class="form-foot">Resposta em até 24h úteis</div>
-      </form>
-      <div class="form-ok" id="form-ok">
-        <strong>Recebido.</strong> Entraremos em contato em até 24h úteis pelo e-mail informado.
-      </div>
+    <div class="form-card" style="background:#ffffff; padding:0; overflow:hidden;">
+      <div class="calendly-inline-widget" data-url="https://calendly.com/redrex/reuniao-de-diagnostico?hide_gdpr_banner=1&background_color=ffffff&text_color=0a0a0a&primary_color=e63946" style="min-width:320px;height:720px;"></div>
+      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
     </div>
   </div>
 </section>
@@ -1158,7 +1024,6 @@
     </div>
     <div class="links">
       <a href="#como">Metodologia</a>
-      <a href="#case">Case</a>
       <a href="#investimento">Investimento</a>
       <a href="#agendar">Contato</a>
     </div>
@@ -1180,13 +1045,6 @@
 </div>
 
 <script>
-  // form
-  document.getElementById('form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    document.getElementById('form').style.display = 'none';
-    document.getElementById('form-ok').classList.add('show');
-  });
-
   // tweaks
   const panel = document.getElementById('tweaks-panel');
   const body = document.body;

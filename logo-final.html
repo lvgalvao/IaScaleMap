@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>IA Scale MAP · Logo · Trajectory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; padding:0; background:#f0eee9; font-family: 'Inter Tight', system-ui, sans-serif; }
+  .design-canvas:focus { outline: none; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+
+const RED = '#e63946';
+const BLACK = '#0a0a0a';
+const WHITE = '#ffffff';
+const SANS = "'Inter Tight', system-ui, sans-serif";
+const MONO = "'IBM Plex Mono', ui-monospace, monospace";
+const SERIF = "'Instrument Serif', Georgia, serif";
+
+// =====================================================================
+// MARK — Trajectory (refinado)
+// =====================================================================
+//
+// Grid de 100x100 (com padding interno para "safe area")
+// 4 pontos em diagonal crescente: origem cinza → alvo vermelho
+//
+function Mark({ size=96, dark=false, mono=false }) {
+  const stroke = mono ? (dark ? WHITE : BLACK) : (dark ? WHITE : BLACK);
+  const dim = mono ? stroke : (dark ? '#5a5a5a' : '#b5b5b5');
+  const dot = mono ? stroke : RED;
+
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+      {/* Frame */}
+      <rect x="8" y="8" width="84" height="84" stroke={stroke} strokeWidth="3"/>
+      {/* Axes */}
+      <line x1="50" y1="8"  x2="50" y2="92" stroke={stroke} strokeWidth="3"/>
+      <line x1="8"  y1="50" x2="92" y2="50" stroke={stroke} strokeWidth="3"/>
+      {/* Arrows */}
+      <polyline points="46,12 50,8 54,12" fill="none" stroke={stroke} strokeWidth="3" strokeLinejoin="miter"/>
+      <polyline points="88,46 92,50 88,54" fill="none" stroke={stroke} strokeWidth="3" strokeLinejoin="miter"/>
+      {/* Trajectory dots (bottom-left → top-right) */}
+      <circle cx="22" cy="78" r="3"   fill={dim}/>
+      <circle cx="36" cy="64" r="4"   fill={dim}/>
+      <circle cx="58" cy="38" r="6"   fill={dot} opacity={mono ? 1 : 0.7}/>
+      <circle cx="74" cy="22" r="9"   fill={dot}/>
+    </svg>
+  );
+}
+
+// Mark simplified for very small sizes (favicon ≤ 24px)
+function MarkSmall({ size=16, dark=false }) {
+  const stroke = dark ? WHITE : BLACK;
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+      <rect x="8" y="8" width="84" height="84" stroke={stroke} strokeWidth="6"/>
+      <line x1="50" y1="8"  x2="50" y2="92" stroke={stroke} strokeWidth="6"/>
+      <line x1="8"  y1="50" x2="92" y2="50" stroke={stroke} strokeWidth="6"/>
+      <circle cx="72" cy="28" r="14" fill={RED}/>
+    </svg>
+  );
+}
+
+// =====================================================================
+// WORDMARK — "IA Scale MAP"
+// =====================================================================
+// IA = 700, Scale = 500 (lighter weight, in red), MAP = 700
+// letter-spacing: -0.035em, optical alignment via padding
+function Wordmark({ size=1, dark=false, mono=false }) {
+  const color = dark ? WHITE : BLACK;
+  const accent = mono ? color : RED;
+  return (
+    <div style={{
+      fontFamily: SANS, fontSize: 44*size, letterSpacing: '-0.035em',
+      color, lineHeight: 0.9, textTransform:'uppercase',
+      fontWeight: 700, fontFeatureSettings: '"ss01" on',
+      whiteSpace: 'nowrap',
+    }}>
+      IA <span style={{fontWeight: 500, color: accent}}>Scale</span> MAP
+    </div>
+  );
+}
+
+// =====================================================================
+// LOCKUPS
+// =====================================================================
+
+function LockupH({ size=1, dark=false, mono=false }) {
+  // Mark height ≈ 1.6× wordmark cap-height
+  const markSize = 72 * size;
+  const gap = 20 * size;
+  return (
+    <div style={{display:'flex', alignItems:'center', gap}}>
+      <Mark size={markSize} dark={dark} mono={mono}/>
+      <Wordmark size={size} dark={dark} mono={mono}/>
+    </div>
+  );
+}
+
+function LockupV({ size=1, dark=false, mono=false }) {
+  return (
+    <div style={{display:'flex', flexDirection:'column', alignItems:'flex-start', gap: 20*size}}>
+      <Mark size={72*size} dark={dark} mono={mono}/>
+      <Wordmark size={size} dark={dark} mono={mono}/>
+    </div>
+  );
+}
+
+function LockupEndorsed({ size=1, dark=false }) {
+  const color = dark ? WHITE : BLACK;
+  return (
+    <div style={{display:'flex', alignItems:'center', gap: 20*size}}>
+      <Mark size={72*size} dark={dark}/>
+      <div>
+        <Wordmark size={size} dark={dark}/>
+        <div style={{
+          fontFamily: MONO, fontSize: 10*size, color: dark?'#888':'#666',
+          letterSpacing: '0.2em', textTransform:'uppercase', marginTop: 10*size,
+          display:'flex', alignItems:'center', gap: 6*size
+        }}>
+          <span style={{width:5*size, height:5*size, background:RED, borderRadius:2}}/>
+          UM PRODUTO REDREX
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// =====================================================================
+// CARDS
+// =====================================================================
+
+const Card = ({ children, dark=false, w=560, h=240 }) => (
+  <div style={{
+    width: w, height: h,
+    background: dark ? BLACK : WHITE,
+    display:'grid', placeItems:'center',
+    padding: 48, boxSizing:'border-box',
+    position:'relative'
+  }}>
+    {children}
+  </div>
+);
+
+// =====================================================================
+// HEADING
+// =====================================================================
+
+function Heading() {
+  return (
+    <div style={{padding:'0 60px', marginBottom: 40, maxWidth: 1100}}>
+      <div style={{fontFamily: MONO, fontSize:11, letterSpacing:'0.3em', textTransform:'uppercase', color:'#888'}}>
+        <span style={{display:'inline-block', width:6, height:6, background: RED, borderRadius:'50%', marginRight:10, verticalAlign:'middle'}}/>
+        Logo aprovado · direção 02 · trajectory · refinado
+      </div>
+      <div style={{fontFamily: SANS, fontSize: 56, fontWeight:500, letterSpacing:'-0.03em', color:'#1a1a1a', marginTop:12, lineHeight:1}}>
+        IA Scale MAP <span style={{fontFamily: SERIF, fontStyle:'italic', color: RED, fontWeight:400}}>identity</span>
+      </div>
+      <div style={{fontFamily: SANS, fontSize: 16, color:'#555', maxWidth: 720, marginTop:16, lineHeight:1.55}}>
+        Matriz 2×2 + trajetória em 4 pontos. A origem é cinza e discreta; o destino é vermelho e afirmativo — a narrativa do método em uma marca. 
+        A seguir: especificação, variações de lockup, regras de uso e aplicações reais.
+      </div>
+    </div>
+  );
+}
+
+// =====================================================================
+// ANATOMY
+// =====================================================================
+
+function AnatomyArtboard() {
+  return (
+    <div style={{
+      width: 560, height: 400, background:'#fafaf7',
+      position:'relative', padding: 60, boxSizing:'border-box',
+      display:'grid', placeItems:'center'
+    }}>
+      <svg width={220} height={220} viewBox="0 0 100 100" fill="none" style={{overflow:'visible'}}>
+        {/* measurement grid */}
+        <g stroke="#d4cfc2" strokeWidth="0.4" strokeDasharray="1.5 1.5">
+          <line x1="-20" y1="8"  x2="120" y2="8"/>
+          <line x1="-20" y1="50" x2="120" y2="50"/>
+          <line x1="-20" y1="92" x2="120" y2="92"/>
+          <line x1="8"   y1="-20" x2="8"   y2="120"/>
+          <line x1="50"  y1="-20" x2="50"  y2="120"/>
+          <line x1="92"  y1="-20" x2="92"  y2="120"/>
+        </g>
+        {/* Mark */}
+        <rect x="8" y="8" width="84" height="84" stroke={BLACK} strokeWidth="3"/>
+        <line x1="50" y1="8"  x2="50" y2="92" stroke={BLACK} strokeWidth="3"/>
+        <line x1="8"  y1="50" x2="92" y2="50" stroke={BLACK} strokeWidth="3"/>
+        <polyline points="46,12 50,8 54,12" fill="none" stroke={BLACK} strokeWidth="3" strokeLinejoin="miter"/>
+        <polyline points="88,46 92,50 88,54" fill="none" stroke={BLACK} strokeWidth="3" strokeLinejoin="miter"/>
+        <circle cx="22" cy="78" r="3"   fill="#b5b5b5"/>
+        <circle cx="36" cy="64" r="4"   fill="#b5b5b5"/>
+        <circle cx="58" cy="38" r="6"   fill={RED} opacity="0.7"/>
+        <circle cx="74" cy="22" r="9"   fill={RED}/>
+
+        {/* labels */}
+        <text x="106" y="10" fontSize="4" fontFamily={MONO} fill="#888">Y ↑</text>
+        <text x="106" y="52" fontSize="4" fontFamily={MONO} fill="#888">0.5</text>
+        <text x="106" y="94" fontSize="4" fontFamily={MONO} fill="#888">X →</text>
+
+        {/* dot size annotations */}
+        <text x="22" y="92" fontSize="3.5" fontFamily={MONO} fill="#666" textAnchor="middle">r=3</text>
+        <text x="36" y="78" fontSize="3.5" fontFamily={MONO} fill="#666" textAnchor="middle">r=4</text>
+        <text x="58" y="52" fontSize="3.5" fontFamily={MONO} fill="#666" textAnchor="middle">r=6</text>
+        <text x="74" y="36" fontSize="3.5" fontFamily={MONO} fill="#666" textAnchor="middle">r=9</text>
+      </svg>
+    </div>
+  );
+}
+
+function SpecTable() {
+  const row = (k, v) => (
+    <div style={{display:'flex', borderBottom:'1px solid #e5e0d5', padding:'10px 0'}}>
+      <div style={{flex:'0 0 180px', fontFamily: MONO, fontSize:11, color:'#888', textTransform:'uppercase', letterSpacing:'0.12em'}}>{k}</div>
+      <div style={{flex:1, fontFamily: SANS, fontSize:14, color:'#1a1a1a'}}>{v}</div>
+    </div>
+  );
+  return (
+    <div style={{
+      width: 560, height: 400, background:WHITE,
+      padding:'32px 36px', boxSizing:'border-box',
+      display:'flex', flexDirection:'column'
+    }}>
+      <div style={{fontFamily: SANS, fontSize: 20, fontWeight:600, letterSpacing:'-0.02em', marginBottom:16}}>
+        Especificação
+      </div>
+      {row('Grid', '100 × 100 unidades. Frame em 6 / 94.')}
+      {row('Stroke', '3 unidades (3% do lado). Sem cap/join arredondados.')}
+      {row('Dots raio', '3 · 4 · 6 · 9 — progressão não-linear.')}
+      {row('Dots posição', '(22,78) · (36,64) · (58,38) · (74,22)')}
+      {row('Cores', 'Preto #0A0A0A · Vermelho #E63946 · Cinza #B5B5B5')}
+      {row('Tamanho mín.', '24px (full) · 16px (simplificado)')}
+      {row('Safe area', '½ da altura do símbolo em todos os lados.')}
+    </div>
+  );
+}
+
+// =====================================================================
+// APP
+// =====================================================================
+
+function App() {
+  return (
+    <DesignCanvas>
+      <div style={{paddingTop: 20}}>
+        <Heading/>
+
+        {/* ============ HERO DISPLAY ============ */}
+        <DCSection title="Lockup principal" subtitle="A combinação aprovada, em positivo e negativo.">
+          <DCArtboard label="Horizontal · positivo" width={720} height={280}>
+            <Card w={720} h={280}>
+              <LockupH size={1.3}/>
+            </Card>
+          </DCArtboard>
+          <DCArtboard label="Horizontal · negativo" width={720} height={280}>
+            <Card w={720} h={280} dark>
+              <LockupH size={1.3} dark/>
+            </Card>
+          </DCArtboard>
+        </DCSection>
+
+        {/* ============ VARIAÇÕES ============ */}
+        <DCSection title="Variações de lockup" subtitle="Para diferentes proporções e contextos.">
+          <DCArtboard label="Vertical / stacked" width={380} height={280}>
+            <Card w={380} h={280}>
+              <LockupV/>
+            </Card>
+          </DCArtboard>
+          <DCArtboard label="Vertical · negativo" width={380} height={280}>
+            <Card w={380} h={280} dark>
+              <LockupV dark/>
+            </Card>
+          </DCArtboard>
+          <DCArtboard label="Com endorsement" width={560} height={280}>
+            <Card w={560} h={280}>
+              <LockupEndorsed/>
+            </Card>
+          </DCArtboard>
+          <DCArtboard label="Monocromático · preto" width={460} height={280}>
+            <Card w={460} h={280}>
+              <LockupH mono/>
+            </Card>
+          </DCArtboard>
+          <DCArtboard label="Monocromático · branco" width={460} height={280}>
+            <Card w={460} h={280} dark>
+              <LockupH dark mono/>
+            </Card>
+          </DCArtboard>
+        </DCSection>
+
+        {/* ============ ANATOMIA ============ */}
+        <DCSection title="Anatomia" subtitle="Construção geométrica e especificação.">
+          <DCArtboard label="Grid · medidas" width={560} height={400}>
+            <AnatomyArtboard/>
+          </DCArtboard>
+          <DCArtboard label="Especificação" width={560} height={400}>
+            <SpecTable/>
+          </DCArtboard>
+        </DCSection>
+
+        {/* ============ ESCALA ============ */}
+        <DCSection title="Escala · sobrevivência em tamanhos pequenos" subtitle="À esquerda a marca completa; à direita a simplificada para favicons.">
+          <DCArtboard label="Marca completa" width={620} height={240}>
+            <div style={{width:620, height:240, background:WHITE, display:'flex', alignItems:'center', justifyContent:'space-around', padding:'0 40px', boxSizing:'border-box'}}>
+              <div style={{textAlign:'center'}}>
+                <Mark size={128}/>
+                <div style={{fontFamily: MONO, fontSize:10, color:'#888', marginTop:8}}>128</div>
+              </div>
+              <div style={{textAlign:'center'}}>
+                <Mark size={64}/>
+                <div style={{fontFamily: MONO, fontSize:10, color:'#888', marginTop:8}}>64</div>
+              </div>
+              <div style={{textAlign:'center'}}>
+                <Mark size={32}/>
+                <div style={{fontFamily: MONO, fontSize:10, color:'#888', marginTop:8}}>32</div>
+              </div>
+              <div style={{textAlign:'center'}}>
+                <Mark size={24}/>
+                <div style={{fontFamily: MONO, fontSize:10, color:'#888', marginTop:8}}>24</div>
+              </div>
+            </div>
+          </DCArtboard>
+          <DCArtboard label="Favicon · simplificado (&lt;24px)" width={380} height={240}>
+            <div style={{width:380, height:240, background:WHITE, display:'flex', alignItems:'center', justifyContent:'space-around', padding:'0 40px', boxSizing:'border-box'}}>
+              <div style={{textAlign:'center'}}>
+                <MarkSmall size={32}/>
+                <div style={{fontFamily: MONO, fontSize:10, color:'#888', marginTop:8}}>32</div>
+              </div>
+              <div style={{textAlign:'center'}}>
+                <MarkSmall size={16}/>
+                <div style={{fontFamily: MONO, fontSize:10, color:'#888', marginTop:8}}>16</div>
+              </div>
+            </div>
+          </DCArtboard>
+        </DCSection>
+
+        {/* ============ APLICAÇÕES ============ */}
+        <DCSection title="Aplicações" subtitle="A marca em contextos reais.">
+
+          {/* 1. Browser tab */}
+          <DCArtboard label="Browser · tab + url" width={720} height={220}>
+            <div style={{width:720, height:220, background:'#e9e7e2', padding:16, boxSizing:'border-box'}}>
+              <div style={{display:'flex', alignItems:'flex-end', gap:4, marginBottom:0}}>
+                <div style={{background:WHITE, padding:'8px 14px 6px', borderTopLeftRadius:8, borderTopRightRadius:8, display:'flex', alignItems:'center', gap:8, fontFamily:SANS, fontSize:12, color:'#333', minWidth:200}}>
+                  <MarkSmall size={14}/>
+                  IA Scale MAP — 1 semana.
+                  <span style={{color:'#999', marginLeft:'auto', fontSize:14}}>×</span>
+                </div>
+                <div style={{padding:'6px 10px', fontFamily:SANS, fontSize:12, color:'#666'}}>+ Outra aba</div>
+              </div>
+              <div style={{background:WHITE, padding:'12px 16px', display:'flex', alignItems:'center', gap:12, fontFamily: MONO, fontSize:12, color:'#555'}}>
+                <span style={{color:'#999'}}>⟵ ⟶ ↻</span>
+                <span style={{flex:1, background:'#f3f1ec', padding:'6px 10px', borderRadius:14}}>iascalemap.com.br</span>
+              </div>
+              <div style={{background:WHITE, height:72, padding:'24px 16px', display:'flex', alignItems:'center', gap:14}}>
+                <Mark size={36}/>
+                <Wordmark size={0.6}/>
+              </div>
+            </div>
+          </DCArtboard>
+
+          {/* 2. Header site */}
+          <DCArtboard label="Header do site (escuro)" width={880} height={220}>
+            <div style={{width:880, height:220, background: BLACK, color: WHITE, display:'flex', flexDirection:'column'}}>
+              <div style={{height: 6, background: RED}}/>
+              <div style={{padding:'20px 32px', display:'flex', alignItems:'center', justifyContent:'space-between', flex:1}}>
+                <div style={{display:'flex', alignItems:'center', gap: 14}}>
+                  <Mark size={36} dark/>
+                  <div style={{fontFamily: SANS, fontWeight:700, fontSize: 18, letterSpacing:'-0.03em', textTransform:'uppercase'}}>
+                    IA <span style={{color: RED, fontWeight:500}}>Scale</span> MAP
+                  </div>
+                </div>
+                <div style={{display:'flex', gap:24, fontFamily: SANS, fontSize: 13, color:'#bbb'}}>
+                  <span>Como funciona</span>
+                  <span>Matriz</span>
+                  <span>Resultados</span>
+                  <span style={{background: RED, color: WHITE, padding:'8px 14px', borderRadius: 4, fontWeight:500}}>Agendar call</span>
+                </div>
+              </div>
+              <div style={{padding:'0 32px 20px', fontFamily: SANS, fontSize: 28, fontWeight:500, letterSpacing:'-0.02em'}}>
+                Pare de testar IA. <span style={{fontFamily: SERIF, fontStyle:'italic', color: RED, fontWeight:400}}>Comece a ter resultados.</span>
+              </div>
+            </div>
+          </DCArtboard>
+
+          {/* 3. Business card */}
+          <DCArtboard label="Cartão de visita · frente" width={420} height={260}>
+            <div style={{width:420, height:260, background: WHITE, padding: 28, boxSizing:'border-box', display:'flex', flexDirection:'column', justifyContent:'space-between', position:'relative', overflow:'hidden'}}>
+              <div style={{position:'absolute', top:0, left:0, width:6, height:'100%', background: RED}}/>
+              <div style={{paddingLeft: 14}}>
+                <LockupH size={0.65}/>
+              </div>
+              <div style={{paddingLeft: 14}}>
+                <div style={{fontFamily: SANS, fontSize: 16, fontWeight:600, color: BLACK}}>Caio Barcelos</div>
+                <div style={{fontFamily: SANS, fontSize: 12, color:'#666', marginTop: 2}}>Lead Consultant · IA Scale MAP</div>
+                <div style={{fontFamily: MONO, fontSize: 11, color:'#333', marginTop: 14, lineHeight: 1.6}}>
+                  caio@redrex.com.br<br/>
+                  redrex.com.br/scalemap
+                </div>
+              </div>
+            </div>
+          </DCArtboard>
+
+          {/* 4. Cartão verso */}
+          <DCArtboard label="Cartão · verso" width={420} height={260}>
+            <div style={{width:420, height:260, background: BLACK, display:'grid', placeItems:'center'}}>
+              <Mark size={110} dark/>
+            </div>
+          </DCArtboard>
+
+          {/* 5. Slide */}
+          <DCArtboard label="Slide · abertura apresentação" width={720} height={405}>
+            <div style={{width:720, height:405, background: BLACK, color: WHITE, padding: 56, boxSizing:'border-box', display:'flex', flexDirection:'column', justifyContent:'space-between', position:'relative'}}>
+              <div style={{height: 4, background: RED, position:'absolute', top:0, left:0, right:0}}/>
+              <div style={{display:'flex', justifyContent:'space-between', alignItems:'flex-start'}}>
+                <Mark size={48} dark/>
+                <div style={{fontFamily: MONO, fontSize: 10, color:'#888', letterSpacing:'0.2em', textTransform:'uppercase'}}>
+                  Proposta · Q1 2026
+                </div>
+              </div>
+              <div>
+                <div style={{fontFamily: MONO, fontSize: 11, color: RED, letterSpacing:'0.3em', textTransform:'uppercase', marginBottom: 14}}>
+                  <span style={{display:'inline-block', width:6, height:6, background: RED, borderRadius:'50%', marginRight:10, verticalAlign:'middle'}}/>
+                  Metodologia RedRex
+                </div>
+                <div style={{fontFamily: SANS, fontSize: 48, fontWeight:500, letterSpacing:'-0.03em', lineHeight: 1}}>
+                  IA <span style={{color: RED, fontWeight:500}}>Scale</span> MAP
+                </div>
+                <div style={{fontFamily: SANS, fontSize: 20, color:'#aaa', marginTop: 14, letterSpacing:'-0.01em'}}>
+                  Uma semana. <span style={{fontFamily: SERIF, fontStyle:'italic', color: RED}}>Um MVP rodando.</span>
+                </div>
+              </div>
+            </div>
+          </DCArtboard>
+
+          {/* 6. Social avatar */}
+          <DCArtboard label="Avatar · social" width={300} height={300}>
+            <div style={{width:300, height:300, background: BLACK, display:'grid', placeItems:'center'}}>
+              <Mark size={160} dark/>
+            </div>
+          </DCArtboard>
+
+          {/* 7. Email signature */}
+          <DCArtboard label="Assinatura de e-mail" width={520} height={220}>
+            <div style={{width:520, height:220, background: WHITE, padding: 24, boxSizing:'border-box', fontFamily: SANS, display:'flex', gap: 20, alignItems:'flex-start'}}>
+              <div style={{paddingTop: 4}}>
+                <Mark size={48}/>
+              </div>
+              <div style={{fontSize: 13, lineHeight: 1.6}}>
+                <div style={{fontWeight:600, fontSize: 14}}>Caio Barcelos</div>
+                <div style={{color:'#666', fontSize: 12}}>Lead Consultant · IA Scale MAP</div>
+                <div style={{height: 1, background:'#eee', margin: '10px 0'}}/>
+                <div style={{color:'#333', fontSize: 12}}>
+                  <span style={{color: RED}}>■</span> caio@redrex.com.br<br/>
+                  <span style={{color: RED}}>■</span> +55 11 9 0000-0000<br/>
+                  <span style={{color: RED}}>■</span> redrex.com.br/scalemap
+                </div>
+              </div>
+            </div>
+          </DCArtboard>
+
+        </DCSection>
+
+        {/* ============ DO / DON'T ============ */}
+        <DCSection title="Do & don't" subtitle="Regras de uso para manter a integridade da marca.">
+          {[
+            { ok: true,  label: 'Use o lockup horizontal sempre que possível.', render: () => <LockupH size={0.9}/> },
+            { ok: true,  label: 'Aplique sobre fundos pretos com a versão negativa.', render: () => <LockupH size={0.9} dark/>, dark:true },
+            { ok: false, label: 'Nunca distorça as proporções do símbolo.', render: () => <Mark size={72}/>, transform: 'scaleX(1.4)' },
+            { ok: false, label: 'Não troque as cores do vermelho por outras cores.', render: () => (
+              <svg width={72} height={72} viewBox="0 0 100 100" fill="none">
+                <rect x="8" y="8" width="84" height="84" stroke={BLACK} strokeWidth="3"/>
+                <line x1="50" y1="8"  x2="50" y2="92" stroke={BLACK} strokeWidth="3"/>
+                <line x1="8"  y1="50" x2="92" y2="50" stroke={BLACK} strokeWidth="3"/>
+                <polyline points="46,12 50,8 54,12" fill="none" stroke={BLACK} strokeWidth="3" strokeLinejoin="miter"/>
+                <polyline points="88,46 92,50 88,54" fill="none" stroke={BLACK} strokeWidth="3" strokeLinejoin="miter"/>
+                <circle cx="22" cy="78" r="3"   fill="#b5b5b5"/>
+                <circle cx="36" cy="64" r="4"   fill="#b5b5b5"/>
+                <circle cx="58" cy="38" r="6"   fill="#4a90e2" opacity="0.7"/>
+                <circle cx="74" cy="22" r="9"   fill="#4a90e2"/>
+              </svg>
+            )},
+            { ok: false, label: 'Não use o símbolo sobre fundos coloridos sem contraste.', render: () => <Mark size={72} dark/>, bg: RED },
+            { ok: false, label: 'Não aplique sombras, brilhos ou efeitos no símbolo.', render: () => (
+              <div style={{filter:'drop-shadow(0 4px 8px rgba(230,57,70,0.6))'}}>
+                <Mark size={72}/>
+              </div>
+            )},
+          ].map((item, i) => (
+            <DCArtboard key={i} label={item.ok ? '✓ FAÇA' : '✗ NÃO FAÇA'} width={280} height={280}>
+              <div style={{width:280, height:280, background: item.bg || (item.dark ? BLACK : WHITE), display:'flex', flexDirection:'column', position:'relative'}}>
+                <div style={{height:4, background: item.ok ? '#4fa85b' : RED}}/>
+                <div style={{flex:1, display:'grid', placeItems:'center', padding: 24, boxSizing:'border-box'}}>
+                  <div style={{transform: item.transform || 'none'}}>
+                    {item.render()}
+                  </div>
+                </div>
+                <div style={{
+                  padding:'12px 16px', fontFamily: SANS, fontSize: 11,
+                  color: item.dark ? '#ccc' : '#333', borderTop:'1px solid rgba(0,0,0,0.08)',
+                  background: item.dark ? '#111' : '#fafaf7',
+                  lineHeight: 1.4
+                }}>{item.label}</div>
+              </div>
+            </DCArtboard>
+          ))}
+        </DCSection>
+
+      </div>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
