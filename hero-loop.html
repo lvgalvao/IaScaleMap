@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>IA Scale MAP · Hero Loop</title>
+<link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; padding:0; background:#000; height:100%; overflow:hidden; }
+  #root { position: fixed; inset: 0; }
+  /* Embed mode: hide playback bar */
+  body.embed .__playback-bar { display: none !important; }
+  body.embed #root > div > div:last-child { display: none !important; }
+</style>
+<script>
+  if (new URLSearchParams(location.search).has('embed')) {
+    document.addEventListener('DOMContentLoaded', () => document.body.classList.add('embed'));
+  }
+</script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="animations.jsx"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const RED = '#e63946';
+const RED_S = '#ff4d5b';
+const BG = '#000000';
+const FG = '#ffffff';
+const DIM = '#a0a0a0';
+const MUTE = '#555';
+const SANS = "'Inter Tight', system-ui, sans-serif";
+const SERIF = "'Instrument Serif', Georgia, serif";
+const MONO = "'IBM Plex Mono', ui-monospace, monospace";
+
+// Grid background
+function Grid() {
+  return (
+    <div style={{
+      position:'absolute', inset:0,
+      backgroundImage:
+        'linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),' +
+        'linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)',
+      backgroundSize:'60px 60px',
+      maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 85%)'
+    }} />
+  );
+}
+
+// Topbar
+function TopBar() {
+  return <div style={{position:'absolute', top:0, left:0, right:0, height:8, background: RED, zIndex: 5}} />;
+}
+
+// Logo chip — IA Scale MAP mark
+function LogoChip({scale=1}) {
+  return (
+    <div style={{
+      display:'inline-flex', alignItems:'center', gap:12*scale,
+      color: '#fff',
+      transform: `scale(${scale})`
+    }}>
+      <svg width={48*scale} height={48*scale} viewBox="0 0 100 100" fill="none">
+        <rect x="8" y="8" width="84" height="84" stroke="#fff" strokeWidth="3"/>
+        <line x1="50" y1="8" x2="50" y2="92" stroke="#fff" strokeWidth="3"/>
+        <line x1="8"  y1="50" x2="92" y2="50" stroke="#fff" strokeWidth="3"/>
+        <polyline points="46,12 50,8 54,12" fill="none" stroke="#fff" strokeWidth="3" strokeLinejoin="miter"/>
+        <polyline points="88,46 92,50 88,54" fill="none" stroke="#fff" strokeWidth="3" strokeLinejoin="miter"/>
+        <circle cx="22" cy="78" r="3" fill="#5a5a5a"/>
+        <circle cx="36" cy="64" r="4" fill="#5a5a5a"/>
+        <circle cx="58" cy="38" r="6" fill={RED} opacity="0.7"/>
+        <circle cx="74" cy="22" r="9" fill={RED}/>
+      </svg>
+      <div style={{
+        fontFamily: SANS, fontWeight: 700, fontSize: 20*scale, letterSpacing:'-0.035em',
+        textTransform:'uppercase', lineHeight: 1,
+      }}>
+        IA <span style={{color: RED, fontWeight: 500}}>Scale</span> MAP
+      </div>
+    </div>
+  );
+}
+
+// ========= SCENE 1: Logo + Title 0–2s =========
+function Scene1() {
+  const { progress, localTime } = useSprite();
+  const logoOp = clamp(localTime/0.5,0,1);
+  const logoScale = 0.8 + 0.2*Easing.easeOutBack(clamp(localTime/0.7,0,1));
+  const subY = (1-clamp((localTime-0.8)/0.5,0,1))*20;
+  const subOp = clamp((localTime-0.8)/0.4,0,1);
+  const taglineOp = clamp((localTime-1.1)/0.4,0,1);
+  const taglineY = (1-clamp((localTime-1.1)/0.4,0,1))*16;
+  const exitOp = 1 - clamp((localTime-1.7)/0.3, 0, 1);
+
+  return (
+    <div style={{position:'absolute', inset:0, display:'grid', placeItems:'center', opacity: exitOp}}>
+      <div style={{textAlign:'center'}}>
+        <div style={{opacity: logoOp, transform:`scale(${logoScale*2.2})`, transformOrigin:'center', marginBottom: 56}}>
+          <LogoChip scale={1}/>
+        </div>
+        <div style={{
+          fontFamily: MONO, fontSize: 16, color: RED, textTransform:'uppercase', letterSpacing:'0.3em',
+          marginTop: 28, opacity: subOp, transform: `translateY(${subY}px)`
+        }}>
+          <span style={{display:'inline-block', width:8, height:8, background: RED, borderRadius:'50%', marginRight:14, verticalAlign:'middle'}} />
+          Método de Priorização de IA · 1 Semana
+        </div>
+        <div style={{
+          fontFamily: SANS, fontSize: 56, fontWeight:500, color: FG, letterSpacing:'-0.03em',
+          marginTop: 32, opacity: taglineOp, transform: `translateY(${taglineY}px)`, lineHeight: 1.1,
+        }}>
+          Pare de testar IA. <span style={{fontFamily: SERIF, fontStyle:'italic', color: RED}}>Comece a ter resultados.</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ========= SCENE 2: 19 initiatives converge 2–4.5s =========
+function Scene2() {
+  const { localTime, progress } = useSprite();
+  const duration = 2.5;
+
+  // 20 chips. Start dispersed, converge into a grid by the end
+  const IDEAS = [
+    'Chatbot atendimento',
+    'Previsão demanda',
+    'Análise crédito',
+    'RPA fiscal',
+    'OCR notas fiscais',
+    'Classif. tickets',
+    'Copiloto vendas',
+    'Resumo reuniões',
+    'Detecção fraude',
+    'Segmentação CRM',
+    'Manutenção preditiva',
+    'Busca semântica docs',
+    'Recomendação produto',
+    'Churn prediction',
+    'Geração contratos',
+    'Qualificação leads',
+    'Forecast financeiro',
+    'Triagem RH',
+    'Anti-lavagem',
+    'Assistente jurídico',
+  ];
+  const chips = React.useMemo(() => {
+    const arr = [];
+    const w = 1920, h = 1080;
+    for (let i=0; i<20; i++) {
+      const seed = i*9301 + 49297;
+      const rx = ((seed * 1.3) % 1000) / 1000;
+      const ry = ((seed * 2.7) % 1000) / 1000;
+      arr.push({
+        i,
+        label: IDEAS[i],
+        startX: 200 + rx * (w - 400),
+        startY: 200 + ry * (h - 400),
+        rot: (rx - 0.5) * 40,
+      });
+    }
+    return arr;
+  }, []);
+
+  const headerOp = clamp(localTime/0.4, 0, 1) * (1 - clamp((localTime-2.0)/0.5, 0, 1));
+
+  return (
+    <div style={{position:'absolute', inset:0}}>
+      {/* header */}
+      <div style={{
+        position:'absolute', top: 90, left:'50%', transform:'translateX(-50%)',
+        fontFamily: MONO, fontSize: 14, color: RED, textTransform:'uppercase', letterSpacing:'0.3em',
+        opacity: headerOp, textAlign:'center'
+      }}>
+        <span style={{display:'inline-block', width:6, height:6, background: RED, borderRadius:'50%', marginRight:12, verticalAlign:'middle'}} />
+        19 INICIATIVAS · 8 ÁREAS
+      </div>
+      <div style={{
+        position:'absolute', top: 130, left:'50%', transform:'translateX(-50%)',
+        fontFamily: SANS, fontSize: 72, fontWeight:500, color: FG, letterSpacing:'-0.035em',
+        opacity: headerOp, textAlign:'center', width:'100%',
+      }}>
+        Dezenas de ideias. <span style={{fontFamily: SERIF, fontStyle:'italic', color: RED}}>Qual primeiro?</span>
+      </div>
+
+      {/* chips animating */}
+      {chips.map((c) => {
+        // per-chip delay
+        const delay = (c.i % 7) * 0.05;
+        const t0 = localTime - 0.5 - delay;
+        const phase = clamp(t0 / 1.2, 0, 1);
+        const e = Easing.easeInOutCubic(phase);
+
+        // final position: float in a disorganized cluster
+        const centerX = 960, centerY = 620;
+        // target: spread in a loose grid (20 items, 5 per row = 4 rows)
+        const col = c.i % 5;
+        const row = Math.floor(c.i / 5);
+        const tx = centerX - 280 + col * 140;
+        const ty = centerY + (row - 1.5) * 70;
+
+        const x = c.startX + (tx - c.startX) * e;
+        const y = c.startY + (ty - c.startY) * e;
+
+        const chipOp = clamp(t0 / 0.3, 0, 1) * (1 - clamp((localTime - 2.1) / 0.4, 0, 1));
+        const rotate = c.rot * (1 - e);
+        const scale = 0.7 + 0.3 * e;
+
+        return (
+          <div key={c.i} style={{
+            position:'absolute', left: x, top: y,
+            transform: `translate(-50%, -50%) rotate(${rotate}deg) scale(${scale})`,
+            background:'rgba(255,255,255,0.04)',
+            border:'1px solid rgba(255,255,255,0.2)',
+            borderRadius: 999,
+            padding:'10px 18px',
+            fontFamily: MONO, fontSize: 13, color: FG,
+            letterSpacing:'-0.01em', whiteSpace:'nowrap',
+            opacity: chipOp,
+            backdropFilter:'blur(4px)',
+          }}>
+            <span style={{color: RED, marginRight: 8}}>#{String(c.i+1).padStart(2,'0')}</span>
+            {c.label}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ========= SCENE 3: Matrix 4.5–7s =========
+function Scene3() {
+  const { localTime } = useSprite();
+
+  const headerOp = clamp(localTime/0.3, 0, 1) * (1 - clamp((localTime-2.0)/0.5, 0, 1));
+  const gridOp = clamp((localTime-0.2)/0.4, 0, 1) * (1 - clamp((localTime-2.1)/0.4, 0, 1));
+
+  // Quadrants
+  const quads = [
+    { col:0, row:0, k:'ALTA CONF · BAIXA VEL', t:'Discovery' },
+    { col:1, row:0, k:'ALTA CONF · ALTA VEL',  t:'Executar agora', exec:true },
+    { col:0, row:1, k:'BAIXA CONF · BAIXA VEL', t:'Refinar' },
+    { col:1, row:1, k:'BAIXA CONF · ALTA VEL',  t:'Prototipar' },
+  ];
+
+  return (
+    <div style={{position:'absolute', inset:0}}>
+      <div style={{
+        position:'absolute', top: 90, left:'50%', transform:'translateX(-50%)',
+        fontFamily: MONO, fontSize: 14, color: RED, textTransform:'uppercase', letterSpacing:'0.3em',
+        opacity: headerOp, textAlign:'center'
+      }}>
+        <span style={{display:'inline-block', width:6, height:6, background: RED, borderRadius:'50%', marginRight:12, verticalAlign:'middle'}} />
+        MAPA DE VALOR · DOIS EIXOS
+      </div>
+      <div style={{
+        position:'absolute', top: 130, left:'50%', transform:'translateX(-50%)',
+        fontFamily: SANS, fontSize: 56, fontWeight:500, color: FG, letterSpacing:'-0.03em',
+        opacity: headerOp, textAlign:'center', width:'100%'
+      }}>
+        Velocidade <span style={{color: RED}}>×</span> Confiança. <span style={{fontFamily: SERIF, fontStyle:'italic', color: RED}}>Zero achismo.</span>
+      </div>
+
+      {/* Matrix */}
+      <div style={{
+        position:'absolute', left:'50%', top: 290, transform:'translateX(-50%)',
+        width: 880, height: 580,
+        opacity: gridOp
+      }}>
+        {/* axis Y */}
+        <div style={{
+          position:'absolute', left: -50, top:'50%', transform:'rotate(-90deg) translateX(50%)', transformOrigin:'right center',
+          fontFamily: MONO, fontSize: 12, color: MUTE, textTransform:'uppercase', letterSpacing:'0.2em',
+        }}>Confiança →</div>
+        {/* axis X */}
+        <div style={{
+          position:'absolute', bottom: -36, left:'50%', transform:'translateX(-50%)',
+          fontFamily: MONO, fontSize: 12, color: MUTE, textTransform:'uppercase', letterSpacing:'0.2em',
+        }}>Velocidade →</div>
+
+        {/* 2x2 grid */}
+        <div style={{
+          position:'absolute', inset:0,
+          display:'grid', gridTemplateColumns:'1fr 1fr', gridTemplateRows:'1fr 1fr',
+          gap:2, background:'#222',
+          border:'1px solid #333'
+        }}>
+          {quads.map((q,i) => {
+            const delay = i*0.1;
+            const qOp = clamp((localTime - 0.6 - delay)/0.3, 0, 1);
+            const execPulse = q.exec ? (0.85 + 0.15*Math.sin(localTime*6)) : 1;
+            return (
+              <div key={i} style={{
+                background: q.exec ? `rgba(230,57,70,${0.12*execPulse})` : '#0a0a0a',
+                border: q.exec ? `1px solid ${RED}` : 'none',
+                padding: 24,
+                display:'flex', flexDirection:'column', justifyContent:'space-between',
+                opacity: qOp,
+                boxShadow: q.exec ? `0 0 ${40*execPulse}px rgba(230,57,70,0.4)` : 'none',
+                transition:'box-shadow 0.1s'
+              }}>
+                <div style={{
+                  fontFamily: MONO, fontSize: 11, textTransform:'uppercase', letterSpacing:'0.15em',
+                  color: q.exec ? RED : MUTE,
+                }}>{q.k}</div>
+                <div style={{
+                  fontFamily: SANS, fontSize: 36, fontWeight:500, letterSpacing:'-0.02em',
+                  color: q.exec ? RED_S : FG,
+                }}>{q.t}</div>
+                {/* dots */}
+                <div style={{display:'flex', gap:6, flexWrap:'wrap'}}>
+                  {Array.from({length: q.exec ? 7 : (i===0?4:i===2?4:3)}).map((_,j) => {
+                    const dotDelay = delay + 0.7 + j*0.08;
+                    const dotOp = clamp((localTime - dotDelay)/0.2, 0, 1);
+                    const dotScale = Easing.easeOutBack(clamp((localTime - dotDelay)/0.3, 0, 1));
+                    return (
+                      <div key={j} style={{
+                        width: 12, height:12, borderRadius:'50%',
+                        background: q.exec ? RED : '#555',
+                        boxShadow: q.exec ? `0 0 ${8*execPulse}px ${RED}` : 'none',
+                        opacity: dotOp,
+                        transform: `scale(${dotScale})`
+                      }} />
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ========= SCENE 4: 5 Days → MVP 7–10s =========
+function Scene4() {
+  const { localTime } = useSprite();
+  const duration = 3;
+
+  const days = ['SEG','TER','QUA','QUI','SEX'];
+  const labels = ['Imersão','Mapear','Priorizar','Prototipar','Entregar'];
+
+  const headerOp = clamp(localTime/0.3, 0, 1);
+  const mvpShow = clamp((localTime - 1.8)/0.5, 0, 1);
+
+  return (
+    <div style={{position:'absolute', inset:0}}>
+      <div style={{
+        position:'absolute', top: 90, left:'50%', transform:'translateX(-50%)',
+        fontFamily: MONO, fontSize: 14, color: RED, textTransform:'uppercase', letterSpacing:'0.3em',
+        opacity: headerOp * (1-mvpShow), textAlign:'center'
+      }}>
+        <span style={{display:'inline-block', width:6, height:6, background: RED, borderRadius:'50%', marginRight:12, verticalAlign:'middle'}} />
+        5 DIAS PRESENCIAIS
+      </div>
+      <div style={{
+        position:'absolute', top: 130, left:'50%', transform:'translateX(-50%)',
+        fontFamily: SANS, fontSize: 56, fontWeight:500, color: FG, letterSpacing:'-0.03em',
+        opacity: headerOp * (1-mvpShow), textAlign:'center', width:'100%'
+      }}>
+        Uma semana. <span style={{fontFamily: SERIF, fontStyle:'italic', color: RED}}>Um MVP rodando.</span>
+      </div>
+
+      {/* Timeline */}
+      <div style={{
+        position:'absolute', top: 340, left:'50%', transform:'translateX(-50%)',
+        width: 1400, display:'flex', justifyContent:'space-between', alignItems:'center',
+        opacity: (1-mvpShow)
+      }}>
+        {/* Line behind */}
+        <div style={{
+          position:'absolute', top: 42, left: 40, right: 40, height:2, background:'#222',
+        }}>
+          <div style={{
+            height:'100%',
+            width: `${clamp(localTime/1.6, 0, 1)*100}%`,
+            background: RED,
+            boxShadow: `0 0 12px ${RED}`
+          }} />
+        </div>
+        {days.map((d,i) => {
+          const delay = i*0.25;
+          const op = clamp((localTime - delay)/0.3, 0, 1);
+          const scale = Easing.easeOutBack(clamp((localTime - delay)/0.5, 0, 1));
+          const active = localTime > delay + 0.1;
+          return (
+            <div key={i} style={{
+              position:'relative', display:'flex', flexDirection:'column', alignItems:'center',
+              opacity: op, transform:`scale(${scale})`,
+              zIndex: 2
+            }}>
+              <div style={{
+                width: 84, height: 84, borderRadius:'50%',
+                background: active ? RED : '#0a0a0a',
+                border: `2px solid ${active ? RED : '#333'}`,
+                display:'grid', placeItems:'center',
+                fontFamily: SANS, fontSize: 32, fontWeight:700, color: FG,
+                boxShadow: active ? `0 0 24px rgba(230,57,70,0.6)` : 'none'
+              }}>{i+1}</div>
+              <div style={{fontFamily: MONO, fontSize: 11, color: MUTE, textTransform:'uppercase', letterSpacing:'0.18em', marginTop: 16}}>
+                {d}
+              </div>
+              <div style={{fontFamily: SANS, fontSize: 20, color: FG, fontWeight:500, marginTop: 6, letterSpacing:'-0.01em'}}>
+                {labels[i]}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* MVP finale */}
+      <div style={{
+        position:'absolute', inset:0, display:'grid', placeItems:'center',
+        opacity: mvpShow,
+        transform: `scale(${0.9 + 0.1*mvpShow})`
+      }}>
+        <div style={{textAlign:'center'}}>
+          <div style={{
+            fontFamily: MONO, fontSize: 14, color: RED, textTransform:'uppercase', letterSpacing:'0.3em',
+            marginBottom: 28
+          }}>
+            <span style={{display:'inline-block', width:8, height:8, background: RED, borderRadius:'50%', marginRight:14, verticalAlign:'middle', animation:'pulse 1s infinite'}} />
+            SEXTA · ENTREGÁVEL
+          </div>
+          <div style={{
+            fontFamily: SANS, fontSize: 140, fontWeight:500, letterSpacing:'-0.05em', color: FG,
+            lineHeight: 0.92
+          }}>
+            MVP <span style={{fontFamily: SERIF, fontStyle:'italic', color: RED}}>rodando.</span>
+          </div>
+          <div style={{
+            fontFamily: SANS, fontSize: 26, color: DIM, marginTop: 24, letterSpacing:'-0.01em'
+          }}>
+            Com dados reais. No 5º dia. Não é POC.
+          </div>
+          <div style={{marginTop: 48}}>
+            <LogoChip scale={1.2} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ========= MAIN SCENE =========
+function MainScene() {
+  return (
+    <>
+      <Grid />
+      <TopBar />
+      <Sprite start={0} end={2.0}><Scene1 /></Sprite>
+      <Sprite start={2.0} end={4.5}><Scene2 /></Sprite>
+      <Sprite start={4.5} end={7.0}><Scene3 /></Sprite>
+      <Sprite start={7.0} end={10.0}><Scene4 /></Sprite>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <Stage width={1920} height={1080} duration={10} background={BG} loop={true} persistKey="iaScaleMapHero">
+      <MainScene />
+    </Stage>
+  );
+}
+
+// Add pulse keyframe
+const sty = document.createElement('style');
+sty.textContent = '@keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }';
+document.head.appendChild(sty);
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
